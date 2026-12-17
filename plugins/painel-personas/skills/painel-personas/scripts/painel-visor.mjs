@@ -52,7 +52,7 @@ function resposta(r) {
 const tmp = join(tmpdir(), `painel-visor-${process.pid}.txt`);
 const cacheStats = new Map();
 function stats(n, resps) {
-  const chave = n + ':' + resps.map((r) => r.id).join(',');
+  const chave = n + ':' + JSON.stringify(resps.map((r) => [r.id, r.votos]));
   if (cacheStats.has(chave)) return cacheStats.get(chave);
   let out = null;
   const linhas = resps.filter((r) => Object.keys(r.votos).length).map((r) => `${r.id} | ${Object.entries(r.votos).map(([k, v]) => `${k}:${v}`).join(' ')}`);
@@ -83,6 +83,11 @@ function estado() {
     out.rodadas.push({ n: r.n, esperado: r.n < 3 ? out.total : null, respostas: resps, stats: stats(r.n, resps) });
   }
   if (!pasta) out.rodadas = [];
+  // Final: o último voto de cada persona (rodada 3 vale mais que a 2, e esta mais que a 1).
+  const ult = {};
+  for (const r of out.rodadas) for (const x of r.respostas) ult[x.id] = x;
+  const fim = Object.values(ult);
+  out.final = fim.length ? { n: fim.length, stats: stats('final', fim) } : null;
   out.pendentes = {};
   for (const r of out.rodadas) if (r.esperado) out.pendentes[r.n] = Object.values(fichas()).filter((f) => !r.respostas.some((x) => x.id === f.id));
   out.revisores = pega(revs).map((r) => ({ id: r.id, nome: r.id.replace(/-/g, ' '), texto: r.texto.trim() }));
