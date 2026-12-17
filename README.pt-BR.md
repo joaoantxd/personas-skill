@@ -1,10 +1,10 @@
 <div align="center">
 
-# 🎭 Personas Skill
+# 🎭 Personas Skill: painel de personas e focus group sintético para o Claude Code
 
 **Um painel de personas fictícias que reage às suas ideias, debate entre si e entrega uma decisão.**
 
-Skill `painel-personas` para o [Claude Code](https://claude.com/claude-code), feita para decidir entre campanhas, logos, layouts, legendas, ofertas e textos **antes** de publicar.
+A skill `painel-personas` (plugin do Claude Code) é um **focus group sintético** e **painel de personas** multiagente para marketing, design e UX: ajuda a escolher entre campanhas, logos, layouts, legendas, ofertas e textos **antes** de publicar, como um teste A/B com IA e 36 usuários simulados.
 
 ![Plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757?style=flat-square)
 ![Domínio](https://img.shields.io/badge/domínio-marketing%20e%20design-2457D6?style=flat-square)

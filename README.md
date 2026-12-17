@@ -1,10 +1,10 @@
 <div align="center">
 
-# 🎭 Personas Skill
+# 🎭 Personas Skill: AI persona panel and synthetic focus group for Claude Code
 
 **A panel of fictional personas that reacts to your ideas, debates among themselves and hands you a decision.**
 
-The `painel-personas` skill for [Claude Code](https://claude.com/claude-code), built to choose between campaigns, logos, layouts, captions, offers and copy **before** you publish.
+The `painel-personas` skill (a Claude Code plugin) is a **synthetic focus group** and multi-agent **persona panel** for marketing, design and UX: it helps you choose between campaigns, logos, layouts, captions, offers and copy **before** you publish, like an AI-powered A/B test with 36 simulated users.
 
 ![Plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757?style=flat-square)
 ![Domain](https://img.shields.io/badge/domain-marketing%20%26%20design-2457D6?style=flat-square)
