@@ -10,6 +10,7 @@ Skill `painel-personas` para o [Claude Code](https://claude.com/claude-code), fe
 ![Domínio](https://img.shields.io/badge/domínio-marketing%20e%20design-2457D6?style=flat-square)
 ![Personas](https://img.shields.io/badge/personas-36%20%2B%202%20revisores-146C43?style=flat-square)
 ![Node](https://img.shields.io/badge/Node.js-sem%20dependências-5FA04E?style=flat-square)
+![Licença](https://img.shields.io/badge/licença-MIT-blue?style=flat-square)
 ![Visor](https://img.shields.io/badge/visor-localhost-7C3AED?style=flat-square)
 
 </div>
@@ -178,7 +179,7 @@ O autoteste sobe o visor numa porta livre com uma pasta de trabalho falsa e conf
 
 ## Licença
 
-Ainda não definida. Sem licença, o código fica visível, mas outras pessoas não têm direito claro de reutilizá-lo. O autor vai escolher uma.
+[MIT](LICENSE): você pode usar, copiar, modificar e distribuir, inclusive em projeto comercial, mantendo o aviso de copyright. As personas são fictícias e o painel é fornecido sem garantia.
 
 ---
 
