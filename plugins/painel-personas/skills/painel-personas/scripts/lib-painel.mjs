@@ -5,7 +5,7 @@ import { join, basename } from 'node:path';
 import { homedir } from 'node:os';
 
 export const CASA = process.env.PAINEL_PERSONAS_HOME || join(homedir(), '.painel-personas');
-export const campo = (t, k) => (t.match(new RegExp('^' + k + ':\\s*(.+)$', 'm')) || [])[1]?.trim();
+export const campo = (t, k) => (t.match(new RegExp('^' + k + ':[ \\t]*(.+)$', 'm')) || [])[1]?.trim();
 const ORDEM = { alta: 3, media: 2, baixa: 1, nenhuma: 0 };
 const COTA = { empresarios: 5, 'autonomos-e-mei': 4, profissionais: 3, 'publico-geral': 3, jovens: 3 };
 const reId = /^[a-z0-9][a-z0-9-]{1,60}$/;

@@ -152,13 +152,12 @@ srv.listen(PORTA, '127.0.0.1', () => {
     spawn(cmd, a, { detached: true, stdio: 'ignore' }).unref();
   }
 });
-// Porta ocupada por outro visor (ex.: o de configuração): pede para ele sair e assume o lugar, uma única vez.
-let tentou = false;
+// Porta ocupada por outro visor (ex.: o de configuração): pede para ele sair e tenta de novo por alguns segundos (o Windows demora a liberar a porta).
+let tentativas = 0;
 srv.on('error', async (e) => {
-  if (e.code === 'EADDRINUSE' && !tentou) {
-    tentou = true;
-    try { await fetch(`http://127.0.0.1:${PORTA}/api/encerrar`, { method: 'POST', headers: { 'X-Painel': '1' } }); } catch {}
-    setTimeout(() => srv.listen(PORTA, '127.0.0.1'), 1200); return;
+  if (e.code === 'EADDRINUSE' && tentativas < 6) {
+    if (tentativas++ === 0) { try { await fetch(`http://127.0.0.1:${PORTA}/api/encerrar`, { method: 'POST', headers: { 'X-Painel': '1' } }); } catch {} }
+    setTimeout(() => srv.listen(PORTA, '127.0.0.1'), 1000); return;
   }
   console.error('visor não iniciou:', e.code === 'EADDRINUSE' ? `porta ${PORTA} ocupada por outro programa (use --porta)` : e.message); process.exit(1);
 });

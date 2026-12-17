@@ -24,9 +24,13 @@ Peça em linguagem natural: "roda o painel de personas nessas duas capas" (com o
 3. **Rodada 3**: só se não convergiu (70% na mesma primeira escolha e 8 pontos de vantagem): só quem diverge responde sobre os pontos de divergência.
 4. **Mediador** (agente separado, não vota): consenso, dissensos por grupo, vetos dos revisores e decisão recomendada.
 
-Custo: o painel completo (36 + 2 revisores) usa cerca de 75 a 95 agentes. Use o modo rápido ou o painel reduzido para decisão reversível.
+Custo: o padrão é ~18 personas + 2 revisores só na rodada 1 (~20 agentes). O painel completo (36 + 2 revisores, 3 rodadas) usa cerca de 75 a 95 agentes; no teste das capas D e C as rodadas 2 e 3 não mudaram nenhum voto.
 
 `scripts/consolidar.mjs` calcula médias (geral e ponderada por aderência), por bloco e contagem de primeiras escolhas.
+
+## Visor e configuração (localhost)
+
+Ao rodar um painel, o Claude abre uma tela local em `http://127.0.0.1:4173` (só no seu computador, sem custo de tokens): **Acompanhar** mostra as personas respondendo, as médias, os revisores, o mediador e a **decisão** em destaque; **Configurar** escolhe quais personas entram, rodadas (rápido ou completo), limite de agentes, modelo, e edita ou cria fichas. O visor fica aberto até o painel decidir. Suas escolhas e fichas editadas ficam em `~/.painel-personas` (sobrevivem a atualizações da skill); `scripts/painel-config.mjs` entrega ao Claude o painel efetivo. Para abrir só a configuração: `node scripts/painel-visor.mjs --dominio dominios/contabilidade`; para rever um painel gravado: acrescente a pasta de trabalho e `--reproduzir`.
 
 ## Estrutura
 
