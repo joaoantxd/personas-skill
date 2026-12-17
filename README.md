@@ -2,165 +2,170 @@
 
 # 🎭 Personas Skill
 
-**Um painel de personas fictícias que reage às suas ideias, debate entre si e entrega uma decisão.**
+**A panel of fictional personas that reacts to your ideas, debates among themselves and hands you a decision.**
 
-Skill `painel-personas` para o [Claude Code](https://claude.com/claude-code), feita para decidir entre campanhas, logos, layouts, legendas, ofertas e textos **antes** de publicar.
+The `painel-personas` skill for [Claude Code](https://claude.com/claude-code), built to choose between campaigns, logos, layouts, captions, offers and copy **before** you publish.
 
 ![Plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757?style=flat-square)
-![Domínio](https://img.shields.io/badge/domínio-marketing%20e%20design-2457D6?style=flat-square)
-![Personas](https://img.shields.io/badge/personas-36%20%2B%202%20revisores-146C43?style=flat-square)
-![Node](https://img.shields.io/badge/Node.js-sem%20dependências-5FA04E?style=flat-square)
-![Licença](https://img.shields.io/badge/licença-MIT-blue?style=flat-square)
-![Visor](https://img.shields.io/badge/visor-localhost-7C3AED?style=flat-square)
+![Domain](https://img.shields.io/badge/domain-marketing%20%26%20design-2457D6?style=flat-square)
+![Personas](https://img.shields.io/badge/personas-36%20%2B%202%20reviewers-146C43?style=flat-square)
+![Node](https://img.shields.io/badge/Node.js-no%20dependencies-5FA04E?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
+![Viewer](https://img.shields.io/badge/viewer-localhost-7C3AED?style=flat-square)
+
+[Português](README.pt-BR.md) · **English**
 
 </div>
 
 ---
 
-## O que é
+> [!NOTE]
+> The personas, the instructions Claude follows and the screens are written in **Brazilian Portuguese**, and the panel answers in Portuguese. File names, folders and command flags (`dominios/`, `_modelo-ficha.md`, `--listar`, `aderencia`...) are also in Portuguese, so the commands below use the real names.
 
-Você traz **duas ou mais opções** (três legendas, cinco logos, quatro aberturas de vídeo) e o Claude monta um painel de pessoas fictícias: consumidores de vários perfis, pessoas com baixa visão ou daltonismo, compradores de empresa e especialistas de marketing e design. Cada uma reage **sozinha**, depois lê as reações das outras, pode mudar de ideia e escolher as **partes que mais gostou de cada opção**. No fim, um mediador entrega **uma decisão**, com os ajustes concretos e o que ainda precisa ser conferido com dado real.
+## What it is
+
+You bring **two or more options** (three captions, five logos, four video openings) and Claude assembles a panel of fictional people: consumers of many profiles, people with low vision or color blindness, business buyers and marketing and design specialists. Each one reacts **alone**, then reads the others' reactions, may change their mind and pick the **parts they liked most from each option**. At the end a mediator hands you **one decision**, with concrete adjustments and what is still left to check against real data.
 
 > [!IMPORTANT]
-> O painel gera **hipóteses**, não prova. Todas as personas são o mesmo modelo de IA, então as vozes não são independentes de verdade e o debate tende a empurrar para o consenso. Confirme com dado real: métricas da plataforma, vendas, conversa com cliente.
+> The panel produces **hypotheses**, not proof. All personas are the same AI model, so the voices are not truly independent and the debate tends to drift toward consensus. Confirm with real data: platform metrics, sales, conversations with customers.
 
-## Como funciona
+## How it works
 
 ```mermaid
 flowchart LR
-    A[Você traz a decisão<br/>e as opções] --> B[A IA escolhe quem<br/>entra no painel]
-    B --> C[Rodada 1<br/>cada persona reage<br/>isolada]
-    C --> D{Convergiu?<br/>70% na mesma 1ª escolha<br/>e 8 pontos de vantagem}
-    D -- sim --> F
-    D -- não --> E[Rodada 2: debate anônimo<br/>Rodada 3: só quem diverge]
-    E --> F[Mediador<br/>nunca vota]
-    F --> G[Decisão recomendada<br/>+ vetos dos revisores]
+    A[You bring the decision<br/>and the options] --> B[The AI picks who<br/>joins the panel]
+    B --> C[Round 1<br/>each persona reacts<br/>alone]
+    C --> D{Converged?<br/>70% share the same 1st choice<br/>and lead by 8 points}
+    D -- yes --> F
+    D -- no --> E[Round 2: anonymous debate<br/>Round 3: only the dissenters]
+    E --> F[Mediator<br/>never votes]
+    F --> G[Recommended decision<br/>+ reviewer vetoes]
 ```
 
-1. **Rodada 1 (modo rápido, é o padrão).** Um agente por persona reage isolado, com a ordem das opções embaralhada. Dá probabilidade de agir para cada opção e conta qual parte gostou.
-2. **Rodada 2 (opcional).** Cada persona lê as reações **anônimas** das outras e mantém ou muda o voto, dizendo por quê.
-3. **Rodada 3 (só se não convergiu).** Só quem diverge responde sobre os pontos de divergência.
-4. **Mediador.** Um agente separado, que nunca vota, resume o consenso, os conflitos por grupo e o que o debate mudou.
-5. **Revisores.** Dois revisores vetam o que não pode ir ao ar (marca, direitos e publicidade; acessibilidade). Eles **não entram na média**: bloqueiam até o ajuste.
+1. **Round 1 (fast mode, the default).** One agent per persona reacts in isolation, with the options shuffled. It gives a probability of acting for each option and says which part it liked.
+2. **Round 2 (optional).** Each persona reads the others' **anonymous** reactions and keeps or changes their vote, saying why.
+3. **Round 3 (only if it did not converge).** Only those who disagree answer again, on the points of disagreement.
+4. **Mediator.** A separate agent that never votes summarizes the consensus, the conflicts by group and what the debate changed.
+5. **Reviewers.** Two reviewers veto anything that cannot go live (brand, rights and advertising law; accessibility). They are **not part of the average**: they block until the fix is made.
 
-As contas (médias, ponderação por aderência, primeiras escolhas) são feitas por script, não pelo modelo, porque o modelo erra conta.
+The math (averages, weighting by fit, first choices) is done by a script, not by the model, because models get arithmetic wrong.
 
-## Instalar
+## Install
 
-Precisa do [Claude Code](https://claude.com/claude-code) e do [Node.js](https://nodejs.org) (os scripts não têm dependências; foram testados no Node 24).
+You need [Claude Code](https://claude.com/claude-code) and [Node.js](https://nodejs.org) (the scripts have no dependencies; they were tested on Node 24).
 
 ```text
 /plugin marketplace add joaoantxd/personas-skill
 /plugin install painel-personas@personas-skill
 ```
 
-Ou, no terminal:
+Or from a terminal:
 
 ```powershell
 claude plugin marketplace add joaoantxd/personas-skill
 claude plugin install painel-personas@personas-skill
 ```
 
-Para testar a partir de uma pasta local, use o caminho da pasta no lugar de `joaoantxd/personas-skill`. Para remover: `claude plugin uninstall painel-personas@personas-skill`.
+To try it from a local folder, use the folder path instead of `joaoantxd/personas-skill`. To remove it: `claude plugin uninstall painel-personas@personas-skill`.
 
-## Usar
+## Use
 
-Peça em linguagem natural, com os arquivos ou os textos das opções:
+Ask in plain language, with the files or the text of the options:
 
-- "Roda o painel de personas nessas 3 capas." (anexe as imagens)
-- "Painel rápido: qual dessas 4 legendas funciona melhor para o público de academia?"
-- "Testa esses 5 logos com o painel completo."
-- "Qual dessas ofertas as mães de 30 a 40 anos preferem? Pega o que cada uma tem de melhor."
+- "Run the persona panel on these 3 covers." (attach the images)
+- "Fast panel: which of these 4 captions works best for the gym crowd?"
+- "Test these 5 logos with the full panel."
+- "Which of these offers do mothers aged 30 to 40 prefer? Take the best part of each."
 
-Quando começa, o Claude diz **quem escolheu** para o painel e abre a tela de acompanhamento no navegador. Ao final, entrega a tabela, o consenso, os vetos e a **decisão recomendada**.
+When it starts, Claude tells you **who it picked** for the panel and opens the tracking screen in your browser. At the end it delivers the table, the consensus, the vetoes and the **recommended decision**.
 
-### Quem participa: a IA escolhe ou você escolhe
+### Who joins: the AI picks or you pick
 
-| Modo | Como funciona |
+| Mode | How it works |
 |---|---|
-| **A IA escolhe** (padrão) | O Claude lê o resumo das 36 fichas, escolhe os públicos e os especialistas que a decisão atinge (inclui pelo menos um cético) e diz a lista antes de rodar. |
-| **Eu escolho** | Vale a lista que você marcou na tela **Configurar**: um painel pronto ou persona por persona. |
+| **The AI picks** (default) | Claude reads the summary of each of the 36 profiles, chooses the audiences and specialists the decision affects (including at least one skeptic) and tells you the list before running. |
+| **I pick** | The list you ticked on the **Configurar** (Settings) screen applies: a ready-made panel or persona by persona. |
 
-### Painéis prontos
+### Ready-made panels
 
-Escolha na tela **Configurar** (os nomes são só rótulos; você pode criar outros):
+Choose on the **Configurar** screen (the names are only labels; you can create others):
 
-| Painel | Tamanho | Para quê |
+| Panel | Size | Use it for |
 |---|---|---|
-| **Essencial** | ~18 personas + 2 revisores | Rápido e barato. Decisão reversível: legenda, hashtag, post. |
-| **Equilibrado** | ~27 personas + 2 revisores | Mais cobertura de público e de especialistas. Campanha. |
-| **Completo** | 36 personas + 2 revisores | Decisão cara ou polêmica: logo, posicionamento, lançamento. |
+| **Essencial** (Essential) | ~18 personas + 2 reviewers | Fast and cheap. Reversible decisions: caption, hashtag, post. |
+| **Equilibrado** (Balanced) | ~27 personas + 2 reviewers | More coverage of audiences and specialists. Campaigns. |
+| **Completo** (Full) | 36 personas + 2 reviewers | Expensive or controversial decisions: logo, positioning, launch. |
 
 > [!TIP]
-> **Custo.** Cada persona é um agente. O padrão (Essencial, só rodada 1) usa cerca de 20 agentes. As rodadas 2 e 3 dobram ou triplicam isso e só valem a pena se a rodada 1 vier dividida. Em um teste real as rodadas 2 e 3 mudaram 5 votos em 18 personas; em outro, nenhum em 36. O limite de agentes é configurável.
+> **Cost.** Every persona is an agent. The default (Essential, round 1 only) uses about 20 agents. Rounds 2 and 3 double or triple that and are only worth it when round 1 comes back split. In one real test rounds 2 and 3 changed 5 votes out of 18 personas; in another, none out of 36. The agent limit is configurable.
 
-## Visor e configuração (localhost)
+## Viewer and settings (localhost)
 
-Ao rodar um painel, o Claude abre `http://127.0.0.1:4173`. A tela roda **só no seu computador**, não gasta tokens e não usa IA.
+When a panel runs, Claude opens `http://127.0.0.1:4173`. The screen runs **only on your computer**, costs no tokens and uses no AI.
 
-| Aba | O que mostra |
+| Tab | What it shows |
 |---|---|
-| **Acompanhar** | As personas respondendo em tempo real, as tabelas de cada rodada, a média das rodadas, o resultado **Final** (último voto de cada persona), o resultado por grupo, os revisores, o resumo do mediador e a **Decisão** em destaque. |
-| **Configurar** | Quem participa (IA escolhe ou você escolhe), painéis prontos, rápido ou completo, limite de agentes, modelo e **edição das fichas** (alterar, criar e reverter). |
+| **Acompanhar** (Follow) | Personas answering in real time, the table for each round, the average across rounds, the **Final** result (each persona's last vote), the result by group, the reviewers, the mediator's summary and the **Decision** highlighted. |
+| **Configurar** (Settings) | Who joins (AI picks or you pick), ready-made panels, fast or full, agent limit, model and **profile editing** (edit, create and revert). |
 
-O visor fica aberto até o painel decidir e se desliga sozinho 10 minutos depois. Suas escolhas e fichas editadas ficam em `~/.painel-personas`, então **sobrevivem a atualizações** da skill.
+The viewer stays open until the panel decides and shuts itself down 10 minutes later. Your choices and edited profiles live in `~/.painel-personas`, so they **survive updates** of the skill.
 
-Para abrir só a configuração: `node scripts/painel-visor.mjs --dominio marketing-design` (na pasta da skill). Para rever um painel gravado, acrescente a pasta de trabalho e `--reproduzir`.
+To open only the settings: `node scripts/painel-visor.mjs --dominio marketing-design` (in the skill folder). To replay a saved panel, add the work folder and `--reproduzir`.
 
 > [!NOTE]
-> O visor só atende em `127.0.0.1`, recusa pedidos de outros sites e só lê a pasta de trabalho do painel.
+> The viewer only answers on `127.0.0.1`, rejects requests from other sites and only reads the panel's work folder.
 
-## As personas
+## The personas
 
-36 fichas **fictícias** (nenhuma é pessoa real nem cliente) em 5 blocos, mais 2 revisores. Cada ficha diz quem a pessoa é, quanto ganha, o que ocupa a cabeça dela agora, como consome mídia, o que a faz parar, o que a faz rolar embora e **o que ela não sabe** (para a IA não virar especialista no meio da simulação).
+36 **fictional** profiles (none is a real person or a client) in 5 blocks, plus 2 reviewers. Each profile says who the person is, how much they earn, what is on their mind right now, how they consume media, what makes them stop, what makes them scroll away and **what they do not know** (so the AI does not turn into an expert halfway through the simulation).
 
-| Bloco | Pessoas | Para decisões sobre |
+| Block | People | For decisions about |
 |---|---|---|
-| **Jovens consumidores** (6) | Universitária, gamer, adolescente, técnico de TI, mãe jovem, frequentador de academia | Conteúdo em vídeo curto, humor, preço baixo |
-| **Adultos consumidores** (8) | Mãe, pai, profissional urbana, recém-casado, professora, motorista de aplicativo, enfermeira, vendedor | Oferta ao consumidor comum, varejo, serviço |
-| **50+ e acessibilidade** (6) | Aposentada, aposentado, baixa visão, daltônico, leitor de tela (cego), TDAH | Toda peça: acham erro de contraste e de leitura |
-| **Donos e compradores B2B** (6) | Dono de empresa, gerente de marketing, fundador de startup, dentista, comprador industrial, lojista de moda | Venda de serviço ou produto para empresa |
-| **Especialistas** (10) | Direção de arte, redação, estratégia de marca, social media, UX, tráfego pago, edição de vídeo, identidade visual, conversão, pesquisa de consumo | Craft, clareza, coerência de marca, potencial de conversão |
-| **Revisores** (2) | Marca e legal (CDC e CONAR); acessibilidade (WCAG) | Vetam; não entram na média |
+| **Young consumers** (6) | University student, gamer, teenager, IT technician, young mother, gym-goer | Short video content, humor, low prices |
+| **Adult consumers** (8) | Mother, father, urban professional, newlywed, teacher, ride-hailing driver, nurse, salesperson | Offers to everyday consumers, retail, services |
+| **50+ and accessibility** (6) | Retired woman, retired man, low vision, color blind, screen-reader user (blind), ADHD | Every piece: they catch contrast and reading problems |
+| **Business owners and B2B buyers** (6) | Business owner, marketing manager, startup founder, dentist, industrial buyer, fashion retailer | Selling a service or product to a company |
+| **Specialists** (10) | Art direction, copywriting, brand strategy, social media, UX, paid traffic, video editing, visual identity, conversion, consumer research | Craft, clarity, brand coherence, conversion potential |
+| **Reviewers** (2) | Brand and legal (Brazilian consumer and advertising rules); accessibility (WCAG) | They veto; not part of the average |
 
-Especialistas **opinam do ofício, não representam o público**: o que o público para para ver nem sempre é o que o diretor de arte aprova. O mediador explica esse conflito.
+Specialists **speak from their craft, they do not represent the audience**: what makes the public stop is not always what the art director approves. The mediator explains that conflict.
 
-## Criar suas personas e domínios
+## Create your own personas and domains
 
-**Editar ou criar uma persona:** pela tela Configurar, ou copie `_modelo-ficha.md` para a pasta do bloco. O cabeçalho (`id`, `nome`, `bloco`, `aderencia`, `resumo`...) é o que os scripts leem; `aderencia` (alta, media, baixa, nenhuma) é o peso na média.
+**Edit or create a persona:** on the Configurar screen, or copy `_modelo-ficha.md` (the profile template) into the block folder. The header (`id`, `nome`, `bloco`, `aderencia`, `resumo`...) is what the scripts read; `aderencia` (`alta`, `media`, `baixa`, `nenhuma`, meaning high, medium, low, none) is the weight in the average.
 
-**Criar um domínio novo** (por exemplo, RH, saúde, contabilidade):
+**Create a new domain** (for example HR, health, accounting):
 
 ```text
-dominios/<nome>/
-  _painel.md        para que serve, blocos e quando incluir cada um
-  _blocos.json      nome de cada bloco na tela        (opcional)
-  _paineis.json     painéis prontos e cota por bloco  (opcional)
-  <bloco>/*.md      fichas (pasta = valor de "bloco:")
-  revisores/*.md    1 ou 2 revisores
+dominios/<name>/
+  _painel.md        what it is for, the blocks and when to include each one
+  _blocos.json      display name of each block          (optional)
+  _paineis.json     ready-made panels and quota per block  (optional)
+  <block>/*.md      profiles (folder name = value of "bloco:")
+  revisores/*.md    1 or 2 reviewers
 ```
 
-Confira com `node scripts/painel-config.mjs --listar` e `node scripts/consolidar.mjs <linhas.txt> --dominio <nome>`.
+Check it with `node scripts/painel-config.mjs --listar` (lists the domains) and `node scripts/consolidar.mjs <lines.txt> --dominio <name>`.
 
-**Domínio só seu, fora do GitHub:** coloque a mesma pasta em `~/.painel-personas/dominios/<nome>/`. Ele aparece no `--listar` e funciona em qualquer projeto, sem entrar no repositório. É assim que o autor mantém o domínio de contabilidade do trabalho.
+**A domain just for you, outside GitHub:** put the same folder in `~/.painel-personas/dominios/<name>/`. It shows up in `--listar` and works in any project without entering the repository. This is how the author keeps a work-specific accounting domain.
 
-## Estrutura do repositório
+## Repository layout
 
 ```text
 .claude-plugin/marketplace.json
 plugins/painel-personas/
   .claude-plugin/plugin.json
   skills/painel-personas/
-    SKILL.md             o roteiro que o Claude segue
-    _rubrica.md          regras e formato de resposta das personas
-    _mediador.md         formato da decisão
-    _modelo-ficha.md     modelo para novas personas
+    SKILL.md             the script Claude follows
+    _rubrica.md          rules and answer format for the personas
+    _mediador.md         format of the decision
+    _modelo-ficha.md     template for new personas
     scripts/             consolidar, painel-config, painel-visor, teste-visor, lib-painel (Node)
-    visor/               telas do localhost (Acompanhar e Configurar)
+    visor/               localhost screens (Acompanhar and Configurar)
     dominios/marketing-design/
 ```
 
-## Desenvolvimento
+## Development
 
 ```powershell
 claude plugin validate .
@@ -168,23 +173,23 @@ node plugins/painel-personas/skills/painel-personas/scripts/teste-visor.mjs
 node plugins/painel-personas/skills/painel-personas/scripts/painel-config.mjs --dominio marketing-design
 ```
 
-O autoteste sobe o visor numa porta livre com uma pasta de trabalho falsa e confere o total esperado, o voto final e a rota de encerrar.
+The self-test starts the viewer on a free port with a fake work folder and checks the expected total, the final vote and the shutdown route.
 
-## Limites
+## Limits
 
-- As personas são o **mesmo modelo** vestido de pessoas: não são amostra nem pesquisa de mercado.
-- O debate pode empurrar para um falso consenso; se ele quase não mexeu nos números, o mediador avisa.
-- O revisor de marca e legal **não é aconselhamento jurídico**; o de acessibilidade não mede contraste com instrumento.
-- As fichas têm 240 a 350 palavras: são arquétipos, não retratos completos. Ajuste-as com dado real quando tiver.
+- The personas are the **same model** dressed up as people: they are not a sample or market research.
+- The debate can push toward a false consensus; if it barely moved the numbers, the mediator says so.
+- The brand and legal reviewer is **not legal advice**; the accessibility reviewer does not measure contrast with an instrument.
+- The profiles are 240 to 350 words: they are archetypes, not full portraits. Tune them with real data when you have it.
 
-## Licença
+## License
 
-[MIT](LICENSE): você pode usar, copiar, modificar e distribuir, inclusive em projeto comercial, mantendo o aviso de copyright. As personas são fictícias e o painel é fornecido sem garantia.
+[MIT](LICENSE): you may use, copy, modify and distribute it, including in commercial projects, keeping the copyright notice. The personas are fictional and the panel comes with no warranty.
 
 ---
 
 <div align="center">
 
-Feito por João Antonio · use como hipótese, confirme com dado real.
+Made by João Antonio · treat it as a hypothesis, confirm with real data.
 
 </div>
