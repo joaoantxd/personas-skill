@@ -16,7 +16,8 @@ Marca, voz e limites: se o projeto tiver `.agents/rules/marca-lm-instagram.md` e
 | Revisores | `revisores/` | 2 | Sempre, fora da média. Precisão e ética é obrigatório em post fiscal, trabalhista ou de holding. |
 
 ## Painéis prontos
-- **Completo (36 + 2 revisores)**: capa, preço, oferta, nome de serviço, lançamento.
+- **Padrão (~18 + 2 revisores = ~20 agentes, só rodada 1)**: usar em tudo, inclusive capa, preço e oferta. 3 a 4 de cada bloco (empresarios, autonomos-e-mei, profissionais, jovens, publico-geral) + os 2 revisores.
+- **Completo (36 + 2 revisores, 3 rodadas)**: só se o usuário pedir (lançamento grande). Custo ~87 agentes.
 - **Reduzido (~14)**: legenda, roteiro, copy curta. Escolha as personas de aderência alta/média dos blocos `empresarios` e `autonomos-e-mei`, mais 2 de `publico-geral`, `colega-contador-critico` e `cetico-de-redes`.
 - **Só o público pagante (~20)**: oferta e preço. Blocos `empresarios`, `autonomos-e-mei` e `profissionais`, sem jovens.
 

@@ -12,7 +12,7 @@ Pasta desta skill (chamada `RAIZ` abaixo): a "Base directory" informada ao carre
 ## Antes de começar
 1. **Domínio**: padrão `dominios/contabilidade`. Leia `RAIZ/dominios/<dominio>/_painel.md` (quem faz parte, para que serve, quando incluir cada bloco). Se o domínio não existir, pare e diga como criar (README do repositório).
 2. **Decisão e variantes**: o que será decidido, as variantes (A/B/…; texto, ou caminho absoluto de imagem), a métrica da decisão (parar de rolar, clicar, pedir orçamento, entender, pagar) e o contexto (público, canal, data).
-3. **Painel**: escolha pelo `_painel.md` conforme o tipo de decisão. Padrão em decisão importante = as 36 fichas; decisão pequena = painel reduzido (12 a 16). Revisores entram sempre que a tabela do domínio mandar.
+3. **Painel**: escolha pelo `_painel.md` conforme o tipo de decisão. Padrão = painel de ~18 personas + 2 revisores (≈20 agentes) só na rodada 1 (modo rápido). As 36 fichas e as rodadas 2 e 3 só quando o usuário pedir. Revisores entram sempre que a tabela do domínio mandar.
 4. Leia `RAIZ/_rubrica.md` (regras e formatos) e `RAIZ/_mediador.md`. Não leia as 36 fichas: cada agente lê só a sua.
 
 ## Rodada 1: reação isolada (obrigatória; é o "modo rápido")
@@ -38,8 +38,8 @@ Pasta desta skill (chamada `RAIZ` abaixo): a "Base directory" informada ao carre
 - O orquestrador repassa o resultado ao usuário em português, curto, com a tabela e o que mudou entre as rodadas.
 
 ## Regras de custo
-- Custo aproximado: rodada 1 = 1 agente por persona (+ revisores); rodada 2 = de novo um por persona, com mais texto na entrada; rodada 3 = só quem diverge; mediador = 1. Painel completo ≈ 75 a 95 agentes. Antes de rodar o painel completo, diga ao usuário o número de agentes.
-- Use o **modo rápido** ou o painel reduzido quando a decisão for reversível (legenda, hashtag). Reserve as 3 rodadas para capa, preço, oferta e nome de serviço.
+- Custo aproximado: rodada 1 = 1 agente por persona (+ revisores); rodada 2 = de novo um por persona, com mais texto na entrada; rodada 3 = só quem diverge; mediador = 1. Padrão (≈18 + 2 revisores, rodada 1) ≈ 20 agentes. Painel completo de 36 com 3 rodadas ≈ 75 a 95 agentes (~7 milhões de tokens no teste de 17/12/2026): só se o usuário pedir; diga antes o número de agentes.
+- Use o **modo rápido** ou o painel reduzido quando a decisão for reversível (legenda, hashtag). Rodadas 2 e 3 só se o usuário pedir ou se a rodada 1 vier dividida (nenhuma variante com 70% das primeiras escolhas); no teste das capas D x C elas não mudaram nenhum voto.
 - Imagens: passe só o arquivo da variante (caminho absoluto), não o vídeo.
 - Não repita a rodada 1 por querer "mais um palpite": o mesmo modelo dá a mesma resposta; mude o estímulo ou o painel.
 
