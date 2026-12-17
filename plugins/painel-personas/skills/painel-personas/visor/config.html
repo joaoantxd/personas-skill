@@ -56,7 +56,10 @@ async function carregar(){
   cfg=JSON.parse(JSON.stringify(D.config));cfg.paineis=cfg.paineis||{};if(!Array.isArray(cfg.revisores))cfg.revisores=D.revisores.slice();
   painelId=paineis()[cfg.painelAtivo]?cfg.painelAtivo:'padrao';sel=new Set(paineis()[painelId].personas);ir(tela);
 }
-function ir(t){tela=t;sujo=sujo&&t!=='inicio';desenhar()}
+function ir(t){
+  if(t==='inicio'&&sujo){if(!confirm('Você mudou coisas e ainda não clicou em Salvar. Sair e perder essas mudanças?'))return;sujo=false;tela=t;return carregar()}
+  tela=t;desenhar()
+}
 function desenhar(){
   const f={inicio:telaInicio,quem:telaQuem,modo:telaModo,fichas:telaFichas}[tela];
   $('#pg').innerHTML=f();
@@ -137,11 +140,11 @@ function criarNova(){
 }
 async function salvarFicha(id){
   const m=$('#msgf');
-  try{D=await V.enviar('PUT','/api/ficha/'+id,{texto:$('#ta').value});const ta=$('#ta').value;fichaSel=id;desenhar();await abrirFicha(id);$('#msgf').textContent='Ficha salva.';$('#msgf').className='msg ok'}catch(e){m.textContent=e.message;m.className='msg erro'}
+  try{D=await V.enviar('PUT','/api/ficha/'+id,{texto:$('#ta').value});fichaSel=id;desenhar();await abrirFicha(id);$('#msgf').textContent='Ficha salva.';$('#msgf').className='msg ok'}catch(e){m.textContent=e.message;m.className='msg erro'}
 }
 async function reverter(id,pergunta){
   if(!confirm(pergunta))return;
-  try{D=await V.enviar('DELETE','/api/ficha/'+id);if(!D.fichas.some(f=>f.id===id))fichaSel=null;sel.delete(id);desenhar()}catch(e){alert(e.message)}
+  try{D=await V.enviar('DELETE','/api/ficha/'+id);if(!D.fichas.some(f=>f.id===id)){fichaSel=null;sel.delete(id)}desenhar()}catch(e){alert(e.message)}
 }
 async function salvarTudo(){
   try{

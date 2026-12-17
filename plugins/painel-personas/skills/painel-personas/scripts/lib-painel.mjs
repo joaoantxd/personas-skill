@@ -33,7 +33,7 @@ export function revisores(dom) {
   return existsSync(p) ? readdirSync(p).filter((x) => x.endsWith('.md')).map((f) => ({ id: f.replace(/\.md$/, ''), caminho: join(p, f) })) : [];
 }
 
-export const lerConfig = () => { try { return JSON.parse(readFileSync(join(CASA, 'config.json'), 'utf8')); } catch { return {}; } };
+export const lerConfig = () => { try { const c = JSON.parse(readFileSync(join(CASA, 'config.json'), 'utf8')); return c && typeof c === 'object' ? c : {}; } catch { return {}; } };
 
 // Só chaves conhecidas e valores em faixa: o que vem da tela nunca é gravado como está.
 export function sanear(c) {

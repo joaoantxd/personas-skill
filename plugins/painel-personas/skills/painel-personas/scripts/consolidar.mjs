@@ -10,7 +10,7 @@ const args = process.argv.slice(2);
 const valores = ['--dominio', '--anonimizar'].filter((f) => args.includes(f)).map((f) => args[args.indexOf(f) + 1]);
 const arquivo = args.find((a) => !a.startsWith('--') && !valores.includes(a));
 const dom = args[args.indexOf('--dominio') + 1];
-if (!arquivo || !dom) { console.error('uso: consolidar.mjs <linhas.txt> --dominio <pasta>'); process.exit(1); }
+if (!arquivo || !args.includes('--dominio') || !dom) { console.error('uso: consolidar.mjs <linhas.txt> --dominio <pasta>'); process.exit(1); }
 
 const meta = fichas(dom); // inclui as fichas alteradas e novas do usuário
 const PESO = { alta: 3, media: 2, baixa: 1, nenhuma: 1 };

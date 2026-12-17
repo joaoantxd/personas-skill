@@ -40,7 +40,7 @@ details.r{margin-top:12px;color:var(--mut)}details.r summary{cursor:pointer;font
 <aside class="card lado" id="comp" style="display:none"></aside></div>
 <script src="/base.js"></script>
 <script>
-const V=Visor;let aba=null,vistos=new Set(),seguir=true,ultimo=null,jaVi=false;
+const V=Visor;let aba=null,manual=false,vistos=new Set(),seguir=true,ultimo=null,jaVi=false;
 V.cabecalho('acompanhar','');
 const feed=()=>document.getElementById('feed');
 window.addEventListener('scroll',()=>{seguir=document.documentElement.scrollHeight-window.scrollY-window.innerHeight<200});
@@ -50,7 +50,7 @@ function comparar(e,vars){
   const rs=e.rodadas.filter(r=>r.stats),fin=e.final&&e.final.stats,el=document.getElementById('comp');
   if(!rs.length){el.style.display='none';return}
   el.style.display='block';
-  const th=vars.map(v=>`<th style="color:${V.cor(v,vars)}">Capa ${v}</th>`).join('');
+  const th=vars.map(v=>`<th style="color:${V.cor(v,vars)}">Opção ${v}</th>`).join('');
   const pri=(st)=>vars.map(v=>`${v} ${st.primeira[v]}`).join(' · ');
   const nome=(r)=>'Rodada '+r.n+(r.n===3?' <span class="peq">só quem discordou</span>':'');
   const media=(v)=>V.num(Math.round(rs.reduce((a,r)=>a+r.stats.geral[v],0)/rs.length*10)/10);
@@ -61,20 +61,29 @@ function comparar(e,vars){
   h+='</table>';
   if(rs.length>1)h+=`<p class="peq" style="margin:8px 0 0">A média das rodadas é simples${rs.some(r=>r.n===3)?'; a rodada 3 é parcial e puxa a média, por isso o Final é a leitura certa':''}.</p>`;
   if(fin){
-    h+=`<span class="rotulo" style="display:block;margin-top:22px">Por grupo · nota média</span><table class="tab" style="margin-top:10px"><tr><th rowspan="2"></th>${vars.map(v=>`<th colspan="${rs.length+1}" style="color:${V.cor(v,vars)};text-align:center;border-bottom:1px solid var(--bd)">Capa ${v}</th>`).join('')}</tr><tr>${vars.map(()=>rs.map(r=>`<th>R${r.n}</th>`).join('')+'<th>Final</th>').join('')}</tr>`;
+    h+=`<span class="rotulo" style="display:block;margin-top:22px">Por grupo · nota média</span><table class="tab" style="margin-top:10px"><tr><th rowspan="2"></th>${vars.map(v=>`<th colspan="${rs.length+1}" style="color:${V.cor(v,vars)};text-align:center;border-bottom:1px solid var(--bd)">Opção ${v}</th>`).join('')}</tr><tr>${vars.map(()=>rs.map(r=>`<th>R${r.n}</th>`).join('')+'<th>Final</th>').join('')}</tr>`;
     h+=Object.entries(fin.porBloco).map(([b,o])=>`<tr><td>${V.nomeBloco(b)} <span class="peq">(${o.n})</span></td>${vars.map(v=>rs.map(r=>`<td>${r.stats.porBloco[b]?V.num(r.stats.porBloco[b][v]):'–'}</td>`).join('')+`<td class="fin">${V.num(o[v])}</td>`).join('')}</tr>`).join('')+'</table>';
   }
   el.innerHTML=h;
 }
+// Separa o item "N. Decisão recomendada" do resto (aceita "**5. Decisão…**", "## 5. Decisão…" ou "5. Decisão…"); vai até o item N+1.
+function partirMediador(t){
+  const m=/^[#*\s]*(\d+)\.[\s*]*Decis[^*\n:]*[:*\s]*/im.exec(t);
+  if(!m)return{dec:null,resto:t};
+  const corpo=t.slice(m.index+m[0].length),prox=new RegExp('^[#*\\s]*'+(+m[1]+1)+'\\.\\s','m').exec(corpo),fim=prox?prox.index:corpo.length;
+  return{dec:corpo.slice(0,fim).trim()||null,resto:(t.slice(0,m.index)+(prox?corpo.slice(fim):'')).trim()};
+}
 function render(e){
   ultimo=e;const vars=e.variantes;
-  if(aba===null||!e.rodadas.some(r=>r.n===aba))aba=e.rodadas.length?e.rodadas[e.rodadas.length-1].n:1;
-  const ro=e.rodadas.find(r=>r.n===aba)||{respostas:[],stats:null,esperado:e.total},s=ro.stats;
+  // Sem escolha manual, a tela acompanha a rodada mais nova (ao entrar a rodada 2, passa para ela).
+  const nova=e.rodadas.length?e.rodadas[e.rodadas.length-1].n:1;
+  if(aba!==nova&&(!manual||!e.rodadas.some(r=>r.n===aba))){const troca=aba!==null;aba=nova;if(troca){vistos.clear();feed().innerHTML=''}}
+  const ro=e.rodadas.find(r=>r.n===aba)||{respostas:[]};
   document.getElementById('sub').textContent=e.semPasta?'nenhum painel em andamento':e.titulo+(e.reproduzindo?' · reproduzindo':e.fim?' · concluído':' · em andamento');
-  document.getElementById('rod').innerHTML=e.rodadas.map(r=>`<button class="${r.n===aba?'on':''}" onclick="aba=${r.n};vistos.clear();feed().innerHTML='';render(ultimo)">${r.n}</button>`).join(' ')||'<span style="color:var(--mut)">–</span>';
+  document.getElementById('rod').innerHTML=e.rodadas.map(r=>`<button class="${r.n===aba?'on':''}" onclick="aba=${r.n};manual=true;vistos.clear();feed().innerHTML='';render(ultimo)">${r.n}</button>`).join(' ')||'<span style="color:var(--mut)">–</span>';
   document.getElementById('nrod').textContent=aba===1?'cada persona sozinha':aba===2?'depois de ler as reações das outras':'só quem discordou da maioria respondeu: a nota não representa o painel inteiro';
-  const feitos=ro.respostas.length,tot=ro.esperado||feitos,fin=e.final&&e.final.stats,nf=e.final?e.final.n:0,lider=fin&&vars.slice().sort((a,b)=>fin.geral[b]-fin.geral[a])[0];
-  document.getElementById('resumo').innerHTML=(e.semPasta?'':`<div class="card prog num"><span class="rotulo">Responderam</span><div class="v">${nf}<span style="font-size:22px;color:var(--mut)"> de ${e.total}</span></div><div class="barra"><i style="width:${e.total?nf/e.total*100:0}%"></i></div></div>`)+(fin?vars.map(v=>`<div class="card num ${v===lider?'lid':''}" style="color:${V.cor(v,vars)}"><span class="rotulo" style="color:inherit">Capa ${v}${v===lider?' · na frente':''}</span><div class="v">${V.num(fin.geral[v])}</div><div class="s" style="color:var(--mut)">nota média final · ${fin.primeira[v]} escolhas em 1º</div></div>`).join(''):'');
+  const fin=e.final&&e.final.stats,nf=e.final?e.final.n:0,lider=fin&&vars.slice().sort((a,b)=>fin.geral[b]-fin.geral[a])[0];
+  document.getElementById('resumo').innerHTML=(e.semPasta?'':`<div class="card prog num"><span class="rotulo">Responderam</span><div class="v">${nf}<span style="font-size:22px;color:var(--mut)"> de ${e.total}</span></div><div class="barra"><i style="width:${e.total?nf/e.total*100:0}%"></i></div></div>`)+(fin?vars.map(v=>`<div class="card num ${v===lider?'lid':''}" style="color:${V.cor(v,vars)}"><span class="rotulo" style="color:inherit">Opção ${v}${v===lider?' · na frente':''}</span><div class="v">${V.num(fin.geral[v])}</div><div class="s" style="color:var(--mut)">nota média final · ${fin.primeira[v]} escolhas em 1º</div></div>`).join(''):'');
   document.getElementById('aviso').style.display=e.mediador?'block':'none';
   comparar(e,vars);
   const f=feed();
@@ -84,10 +93,10 @@ function render(e){
     d.innerHTML=`<div class="cab"><h3>${V.esc(r.nome)}</h3><span class="chip">${V.nomeBloco(r.bloco)}</span></div><p>${V.esc(r.trecho)}</p><div class="votos">${votosHtml(r,vars)}</div><details class="r"><summary>Ler a resposta inteira</summary><div>${V.esc(r.texto)}</div></details>`;f.appendChild(d)});
   for(const r of e.revisores){const k='rev'+r.id;if(vistos.has(k))continue;vistos.add(k);const d=document.createElement('section');d.className='card txt';d.innerHTML=`<span class="rotulo">Parecer do revisor · ${V.esc(r.nome)}</span>${V.md(r.texto)}`;f.appendChild(d)}
   if(e.mediador&&!vistos.has('med')){vistos.add('med');
-    const partes=e.mediador.split(/\n(?=\*\*\d+\.)/),dec=partes.find(p=>/^\*\*\d+\.\s*Decis/i.test(p)),resto=partes.filter(p=>p!==dec).join('\n');
+    const {dec,resto}=partirMediador(e.mediador);
     const m=document.createElement('section');m.className='card txt';m.innerHTML=`<span class="rotulo">Resumo do mediador</span>${V.md(resto)}`;f.appendChild(m);
     const d=document.createElement('section');d.id='dec';d.className='decisao'+(dec?'':' sem');
-    d.innerHTML=dec?`<span class="rotulo">Decisão do painel</span>${V.md(dec.replace(/^\*\*\d+\.\s*Decis[^*]*\*\*\s*/i,''))}`:'<span class="rotulo">Sem decisão</span>O mediador não apontou uma decisão. O painel não está concluído: peça ao mediador a decisão recomendada.';
+    d.innerHTML=dec?`<span class="rotulo">Decisão do painel</span>${V.md(dec)}`:'<span class="rotulo">Sem decisão</span>O mediador não apontou uma decisão. O painel não está concluído: peça ao mediador a decisão recomendada.';
     f.appendChild(d)}
   // só acompanha as novidades depois da primeira carga: ao abrir um painel já pronto, a página fica no topo (tabelas)
   if(seguir&&jaVi&&!e.fim)window.scrollTo(0,document.documentElement.scrollHeight);

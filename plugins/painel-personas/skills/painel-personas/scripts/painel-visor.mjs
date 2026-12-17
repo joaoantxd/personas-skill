@@ -26,8 +26,11 @@ if (!dom || !existsSync(dom) || (pasta && !existsSync(pasta))) {
 const PORTA = Number(val('--porta', '4173'));
 const REPRODUZIR = args.includes('--reproduzir');
 
-let cacheF = null, cacheT = 0;
-const fichas = () => (Date.now() - cacheT < 5000 && cacheF ? cacheF : ((cacheT = Date.now()), (cacheF = lerFichas(dom))));
+// Fichas e personas esperadas (as do painel configurado) são relidas só a cada 5 s, não a cada consulta da tela.
+let cacheF = null, cacheE = null, cacheT = 0;
+const fresco = () => { if (!cacheF || Date.now() - cacheT >= 5000) { cacheT = Date.now(); cacheF = lerFichas(dom); cacheE = efetivo(dom).personas.map((p) => p.id); } };
+const fichas = () => (fresco(), cacheF);
+const esperados = () => (fresco(), cacheE);
 const solta = () => { cacheF = null; cacheStats.clear(); };
 
 const primeiraExistente = (...nomes) => nomes.map((n) => join(pasta, n)).find((p) => existsSync(p));
@@ -69,7 +72,7 @@ function stats(n, resps) {
 const t0 = Date.now();
 let decidiu = false;
 function estado() {
-  const out = { titulo: pasta ? basename(resolve(pasta)) : 'configuração', total: Object.keys(fichas()).length, reproduzindo: REPRODUZIR, semPasta: !pasta, rodadas: [] };
+  const out = { titulo: pasta ? basename(resolve(pasta)) : 'configuração', total: 0, reproduzindo: REPRODUZIR, semPasta: !pasta, rodadas: [] };
   const rodadas = [1, 2, 3].map((n) => ({ n, itens: pasta ? listar(primeiraExistente(`rodada${n}`, `r${n}`)) : [] }));
   const revs = pasta ? listar(primeiraExistente('revisores', 'rev')) : [];
   const medPath = pasta && primeiraExistente('mediador.md', 'mediador-saida.md');
@@ -80,16 +83,15 @@ function estado() {
   for (const r of rodadas) {
     const resps = pega(r.itens).map(resposta);
     if (!resps.length && r.n > 1) continue;
-    out.rodadas.push({ n: r.n, esperado: r.n < 3 ? out.total : null, respostas: resps, stats: stats(r.n, resps) });
+    out.rodadas.push({ n: r.n, respostas: resps, stats: stats(r.n, resps) });
   }
-  if (!pasta) out.rodadas = [];
-  // Final: o último voto de cada persona (rodada 3 vale mais que a 2, e esta mais que a 1).
+  // Final: o último voto de cada persona (rodada 3 vale mais que a 2, e esta mais que a 1). Resposta sem números não apaga o voto anterior.
   const ult = {};
-  for (const r of out.rodadas) for (const x of r.respostas) ult[x.id] = x;
+  for (const r of out.rodadas) for (const x of r.respostas) if (Object.keys(x.votos).length) ult[x.id] = x;
   const fim = Object.values(ult);
   out.final = fim.length ? { n: fim.length, stats: stats('final', fim) } : null;
-  out.pendentes = {};
-  for (const r of out.rodadas) if (r.esperado) out.pendentes[r.n] = Object.values(fichas()).filter((f) => !r.respostas.some((x) => x.id === f.id));
+  // Total esperado = personas do painel configurado + quem respondeu fora dele (ex.: reprodução de um painel antigo).
+  out.total = new Set([...esperados(), ...out.rodadas.flatMap((r) => r.respostas.map((x) => x.id))]).size;
   out.revisores = pega(revs).map((r) => ({ id: r.id, nome: r.id.replace(/-/g, ' '), texto: r.texto.trim() }));
   out.mediador = med && liberar > 0 ? med : null;
   out.variantes = [...new Set(out.rodadas.flatMap((r) => r.respostas.flatMap((x) => Object.keys(x.votos))))];

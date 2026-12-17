@@ -11,7 +11,7 @@ PC novo (sem `COFRE_IA`, ou a memória não apareceu sozinha no início da conve
 
 ## Comandos
 
-- Validar: `claude plugin validate .` (na raiz) e `node plugins/painel-personas/skills/painel-personas/scripts/consolidar.mjs <linhas.txt> --dominio plugins/painel-personas/skills/painel-personas/dominios/contabilidade`.
+- Validar: `claude plugin validate .` (na raiz), `node plugins/painel-personas/skills/painel-personas/scripts/teste-visor.mjs` (autoteste do visor) e `node plugins/painel-personas/skills/painel-personas/scripts/consolidar.mjs <linhas.txt> --dominio plugins/painel-personas/skills/painel-personas/dominios/contabilidade`.
 - Testar instalação local: `claude plugin marketplace add "E:\Personas Skill"` e `claude plugin install painel-personas@personas-skill` (remover depois, para não duplicar com a cópia do cérebro).
 
 ## Regras deste projeto
