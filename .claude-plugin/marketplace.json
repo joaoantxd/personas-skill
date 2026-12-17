@@ -1,0 +1,14 @@
+{
+  "name": "personas-skill",
+  "owner": { "name": "João Antonio" },
+  "metadata": { "description": "Painel de personas que debatem em 3 rodadas até um consenso (L&M Contabilidade e outros domínios)." },
+  "plugins": [
+    {
+      "name": "painel-personas",
+      "source": "./plugins/painel-personas",
+      "description": "Painel de personas fictícias que reagem, debatem e chegam a consenso com mediador e revisores.",
+      "version": "1.0.0",
+      "category": "marketing"
+    }
+  ]
+}

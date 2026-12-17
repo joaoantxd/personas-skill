@@ -1,0 +1,7 @@
+{
+  "name": "painel-personas",
+  "version": "1.0.0",
+  "description": "Painel de personas fictícias que reagem sozinhas, debatem em 3 rodadas e chegam a um consenso com mediador e vetos de revisores. Domínio inicial: contabilidade (L&M).",
+  "author": { "name": "João Antonio" },
+  "keywords": ["personas", "focus-group", "marketing", "consenso"]
+}

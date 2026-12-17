@@ -1,0 +1,50 @@
+---
+name: painel-personas
+description: Painel de personas fictícias que reagem sozinhas, debatem entre si em 3 rodadas e chegam a um consenso com mediador e vetos de revisores. Use para decidir entre variantes (legenda A/B, capa, preço, oferta, roteiro, nome de serviço, copy de site) antes de publicar ou lançar na L&M Contabilidade, ou em outro domínio com painel cadastrado. Pedidos típicos "roda o painel", "testa essas capas com as personas", "qual legenda o público prefere", "focus group". Resultado é hipótese do modelo, não dado real.
+---
+
+# Painel de personas (debate em 3 rodadas)
+
+Personas são arquétipos **fictícios** feitos pelo mesmo modelo. O painel gera hipóteses e ajustes, não prova nada: validar com dado real (Insights, vendas, conversa com cliente). Nunca use nome de cliente real.
+
+Pasta desta skill (chamada `RAIZ` abaixo): a "Base directory" informada ao carregar a skill.
+
+## Antes de começar
+1. **Domínio**: padrão `dominios/contabilidade`. Leia `RAIZ/dominios/<dominio>/_painel.md` (quem faz parte, para que serve, quando incluir cada bloco). Se o domínio não existir, pare e diga como criar (README do repositório).
+2. **Decisão e variantes**: o que será decidido, as variantes (A/B/…; texto, ou caminho absoluto de imagem), a métrica da decisão (parar de rolar, clicar, pedir orçamento, entender, pagar) e o contexto (público, canal, data).
+3. **Painel**: escolha pelo `_painel.md` conforme o tipo de decisão. Padrão em decisão importante = as 36 fichas; decisão pequena = painel reduzido (12 a 16). Revisores entram sempre que a tabela do domínio mandar.
+4. Leia `RAIZ/_rubrica.md` (regras e formatos) e `RAIZ/_mediador.md`. Não leia as 36 fichas: cada agente lê só a sua.
+
+## Rodada 1: reação isolada (obrigatória; é o "modo rápido")
+- Um agente por persona (ferramenta Agent, `model: sonnet`, todos em paralelo, uma única mensagem).
+- Prompt de cada agente: caminho da ficha, a rubrica (regras e formato de resposta), o contexto, as variantes, **ordem embaralhada por agente** (alterne a ordem; em decisão importante, use duas ordens e confira se o resultado muda), e a instrução de **ler a ficha e, se for imagem, ler o arquivo com Read**. Não diga qual variante o João prefere nem quais são as outras personas.
+- Cada agente responde no formato da rubrica, com a linha `id | A:x B:x ...`, e **grava a resposta inteira** em `<pasta-de-trabalho>/rodada1/<id>.md` (ferramenta Write) e devolve só "ok <id>": assim as reações não passam pelo contexto do orquestrador.
+- Revisores em paralelo, com a ficha em `revisores/` e o mesmo estímulo; veredito deles não entra na média.
+- Rode `node RAIZ/scripts/consolidar.mjs <pasta-de-trabalho>/rodada1 --dominio RAIZ/dominios/<dominio>` (aceita também um arquivo de linhas) para a média geral, ponderada por aderência, por bloco, contagem de primeiras escolhas e "mais afasta". Não calcule média de cabeça.
+- **Modo rápido**: pare aqui e entregue a tabela, os pontos que aparecem em 2+ personas, os vetos e o limite.
+
+## Rodada 2: debate cruzado
+- Gere as reações anônimas: `node RAIZ/scripts/consolidar.mjs <pasta>/rodada1 --dominio ... --anonimizar <pasta>/reacoes-r1.md` (embaralha, troca o id por R01...R36 e grava `.mapa.json`). Para cada persona, um agente novo recebe: a própria ficha, o arquivo anônimo (diga qual Rnn é a dela, para ignorar) e o caminho para gravar em `<pasta>/rodada2/<id>.md`. Peça: manter ou mudar o voto, números novos, e o porquê em até 80 palavras, dizendo qual argumento alheio pesou. Quem muda tem que apontar o argumento; quem mantém não precisa ceder.
+- Reaplique `consolidar.mjs` nos números novos e compare com a rodada 1.
+- **Convergiu** se uma variante é a primeira escolha de pelo menos 70% das personas votantes e lidera a média por 8 pontos ou mais. Se convergiu, vá para a rodada 4 (mediador).
+
+## Rodada 3 (só se não convergiu): pontos de divergência
+- O orquestrador resume em 2 a 3 pontos o que separa os grupos (ex.: "clareza para leigo x chamar atenção no feed").
+- Só as personas que divergem da maioria respondem de novo, com os pontos, uma última vez (≤60 palavras: cede, mantém ou propõe ajuste na variante). Não rode uma 4ª rodada de debate.
+
+## Rodada final: mediador
+- Agente separado (`model: sonnet`; `opus` só se a decisão for cara), que **nunca vota**, seguindo `RAIZ/_mediador.md`. Recebe as tabelas de cada rodada, as mudanças de voto com os motivos, os vetos dos revisores e o contexto.
+- Entrega: consenso, dissensos por grupo (blocos), vetos dos revisores, decisão recomendada com ajustes concretos, o que o dono precisa conferir e o limite.
+- O orquestrador repassa o resultado ao usuário em português, curto, com a tabela e o que mudou entre as rodadas.
+
+## Regras de custo
+- Custo aproximado: rodada 1 = 1 agente por persona (+ revisores); rodada 2 = de novo um por persona, com mais texto na entrada; rodada 3 = só quem diverge; mediador = 1. Painel completo ≈ 75 a 95 agentes. Antes de rodar o painel completo, diga ao usuário o número de agentes.
+- Use o **modo rápido** ou o painel reduzido quando a decisão for reversível (legenda, hashtag). Reserve as 3 rodadas para capa, preço, oferta e nome de serviço.
+- Imagens: passe só o arquivo da variante (caminho absoluto), não o vídeo.
+- Não repita a rodada 1 por querer "mais um palpite": o mesmo modelo dá a mesma resposta; mude o estímulo ou o painel.
+
+## Limites (sempre dizer no fim)
+Mesmo modelo para todas as personas, então as vozes não são independentes de verdade e o debate tende a empurrar para o consenso. Personas são hipótese, não amostra. Se o debate quase não mexeu nos números, avise: a rodada 2 só acrescenta se mudou voto ou trouxe argumento novo.
+
+## Adicionar persona ou domínio
+Nova persona: copie `RAIZ/_modelo-ficha.md` para a pasta do bloco e preencha. Novo domínio: crie `dominios/<nome>/` com `_painel.md`, pastas de blocos e `revisores/`; nada mais muda.
