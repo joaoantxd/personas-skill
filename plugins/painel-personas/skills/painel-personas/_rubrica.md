@@ -14,7 +14,7 @@ Probabilidade de 0 a 100 de a pessoa **fazer a ação da decisão** com cada var
 
 ## Formato de resposta, rodada 1 (até 150 palavras)
 1. Na voz da pessoa, 1 a 3 frases: o que viu e pensou.
-2. Linha de números, uma probabilidade por variante: `id | A:x B:x ...` (`id` = o id da ficha; esta linha é lida por script, uma só, sem texto junto).
+2. Linha de números, uma probabilidade por variante: `id | A:x B:x ...` (`id` = o id da ficha; esta linha é lida por script, uma só, sem texto junto; escreva-a sem o "2." na frente).
 3. Primeira escolha e a que mais afasta, cada uma com o motivo em uma frase.
 4. O que faria depois de agir: abre, salva, comenta, manda para quem, ou só olha e segue.
 5. Uma objeção ou susto (algo que soou vendedor, ameaça, confuso, golpe, texto de lei).

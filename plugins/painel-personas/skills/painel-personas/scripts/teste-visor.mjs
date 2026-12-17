@@ -20,7 +20,7 @@ for (const d of ['rodada1', 'rodada2']) mkdirSync(join(pasta, d), { recursive: t
 const w = (rel, t) => writeFileSync(join(pasta, rel), t);
 w(`rodada1/${a}.md`, `Gostei.\n${a} | A:10 B:20\n`);
 w(`rodada1/${b}.md`, `Hum.\n${b} | A:30 B:10\n`);
-w(`rodada1/${c}.md`, `Ok.\n${c} | A:20 B:20\n`);
+w(`rodada1/${c}.md`, `Ok.\n2. ${c} | A:20 B:20\n`); // com numeração de lista, como os agentes costumam escrever
 w(`rodada2/${a}.md`, 'Resposta sem a linha de números.\n'); // não pode apagar o voto da rodada 1
 w(`rodada2/${b}.md`, `Mudei.\n${b} | A:5 B:50\n`);
 

@@ -15,14 +15,15 @@ if (!arquivo || !args.includes('--dominio') || !dom) { console.error('uso: conso
 const meta = fichas(dom); // inclui as fichas alteradas e novas do usuário
 const PESO = { alta: 3, media: 2, baixa: 1, nenhuma: 1 };
 
-const reLinha = /^\s*([\w-]+)\s*\|\s*(.+)$/;
+// A linha de números pode vir com numeração de lista ("2. id | A:30 B:20"): os agentes copiam a numeração da rubrica.
+const reLinha = /^\s*(?:\d+[.)]\s*)?([\w-]+)\s*\|\s*(.+)$/;
 const fontes = []; // textos originais por persona, para --anonimizar
 let brutas;
 if (statSync(arquivo).isDirectory()) {
   brutas = [];
   for (const f of readdirSync(arquivo).filter((x) => x.endsWith('.md')).sort()) {
     const t = readFileSync(join(arquivo, f), 'utf8');
-    const ult = t.split(/\r?\n/).filter((l) => /^\s*[\w-]+\s*\|\s*[A-Za-z0-9]+\s*:/.test(l)).pop();
+    const ult = t.split(/\r?\n/).filter((l) => /^\s*(?:\d+[.)]\s*)?[\w-]+\s*\|\s*[A-Za-z0-9]+\s*:/.test(l)).pop();
     if (ult) { brutas.push(ult); fontes.push({ id: f.replace(/\.md$/, ''), t }); }
     else console.error(`aviso: sem linha de números em ${f}`);
   }
@@ -69,7 +70,7 @@ if (args.includes('--anonimizar') && saidaAnon) {
   const partes = ordem.map((f, i) => {
     const r = 'R' + String(i + 1).padStart(2, '0');
     mapa[f.id] = r;
-    return `### Reação ${r}\n` + f.t.replace(/^(\s*)[\w-]+(\s*\|\s*[A-Za-z0-9]+\s*:)/gm, `$1${r}$2`).trim();
+    return `### Reação ${r}\n` + f.t.replace(/^(\s*(?:\d+[.)]\s*)?)[\w-]+(\s*\|\s*[A-Za-z0-9]+\s*:)/gm, `$1${r}$2`).trim();
   });
   writeFileSync(saidaAnon, partes.join('\n\n') + '\n');
   writeFileSync(saidaAnon + '.mapa.json', JSON.stringify(mapa, null, 1));

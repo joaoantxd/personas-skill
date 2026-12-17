@@ -40,7 +40,7 @@ const listar = (dir) =>
     return { id: f.replace(/\.md$/, ''), texto: readFileSync(p, 'utf8'), t: statSync(p).mtimeMs };
   }).sort((a, b) => a.t - b.t);
 
-const reNum = /^\s*[\w-]+\s*\|\s*[A-Za-z0-9]+\s*:/;
+const reNum = /^\s*(?:\d+[.)]\s*)?[\w-]+\s*\|\s*[A-Za-z0-9]+\s*:/; // aceita "2. id | A:30 B:20"
 function resposta(r) {
   const linhas = r.texto.split(/\r?\n/);
   const ln = linhas.filter((l) => reNum.test(l)).pop();
