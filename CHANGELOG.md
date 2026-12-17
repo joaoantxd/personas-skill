@@ -2,6 +2,12 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.3.0] - 2026-12-17
+
+### Adicionado
+- Idioma detectado sozinho: personas, revisores e mediador respondem no idioma do pedido (linha `Idioma da resposta:` nos briefs).
+- Visor em inglês: tradução automática pelo idioma do navegador, botão PT | EN e `?lang=en` (`visor/i18n.js`); o visor reconhece "Recommended decision" do mediador.
+
 ## [1.2.0] - 2026-12-17
 
 ### Adicionado

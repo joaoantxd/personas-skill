@@ -134,6 +134,10 @@ To open only the settings: `node scripts/painel-visor.mjs --dominio marketing-de
 
 Specialists **speak from their craft, they do not represent the audience**: what makes the public stop is not always what the art director approves. The mediator explains that conflict.
 
+## Language
+
+There is nothing to configure: Claude **detects the language you write in** and the personas, reviewers and mediator answer in it (the numbers line and the format stay the same). The viewer screen follows your browser language (button **PT | EN** at the top, or `?lang=en`). The profiles and group names stay in Portuguese because the personas are Brazilian: for a decision aimed at another country, the panel says its result is a hypothesis about a Brazilian audience.
+
 ## Create your own personas and domains
 
 **Edit or create a persona:** on the Configurar screen, or copy `_modelo-ficha.md` (the profile template) into the block folder. The header (`id`, `nome`, `bloco`, `aderencia`, `resumo`...) is what the scripts read; `aderencia` (`alta`, `media`, `baixa`, `nenhuma`, meaning high, medium, low, none) is the weight in the average.

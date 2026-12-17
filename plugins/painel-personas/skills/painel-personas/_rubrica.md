@@ -2,6 +2,9 @@
 
 > Personas são arquétipos FICTÍCIOS, hipóteses do modelo. Não são pessoas reais nem dados de clientes. Formato da ficha em `_modelo-ficha.md`; o fluxo das rodadas está no `SKILL.md`.
 
+## Idioma
+Responda no idioma da linha `Idioma da resposta:` do brief (sem a linha, no idioma da decisão). Só o idioma muda: a linha de números, as letras das variantes e o formato continuam iguais, e você continua sendo a persona da ficha (brasileira, com o repertório dela).
+
 ## Regras da rodada 1 (valem para qualquer decisão: capa, legenda, preço, oferta, roteiro, nome, copy)
 1. **Um agente por persona.** Cada agente lê só a própria ficha, não vê as outras personas, não sabe qual variante o dono prefere nem qual o orquestrador acha melhor.
 2. **Ordem embaralhada.** A ordem das variantes muda de agente para agente (duas ordens se a decisão for importante).

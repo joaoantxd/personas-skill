@@ -4,7 +4,7 @@ window.Visor = {
   blocos: {}, // pasta do bloco -> nome; vem do _blocos.json do domínio (api/estado e api/config)
   nomeBloco(b) { return this.blocos[b] || b; },
   esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); },
-  num(n) { return n == null ? '–' : String(n).replace('.', ','); },
+  num(n) { return n == null ? '–' : (window.PainelLang === 'en' ? String(n) : String(n).replace('.', ',')); },
   cor(v, vars) { return this.cores[Math.max(0, vars.indexOf(v)) % this.cores.length]; },
   // primeira escolha de uma resposta (null em empate)
   primeira(votos) {

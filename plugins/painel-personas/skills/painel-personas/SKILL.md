@@ -17,6 +17,9 @@ Pasta desta skill (chamada `RAIZ` abaixo): a "Base directory" informada ao carre
    - **`selecao: auto`** (padrão): a saída traz também `catalogo` (id, nome, bloco, aderência e resumo de cada ficha) e `limitePersonas`. Escolha você, a partir da decisão e do público dela, até `limitePersonas` personas do catálogo: cubra os públicos que a decisão atinge, inclua especialistas dos ofícios envolvidos (arte, texto, marca, tráfego, acessibilidade...) e pelo menos uma persona cética ou de baixa aderência. Diga ao usuário quem escolheu e por quê, em uma ou duas linhas, antes de rodar, e grave a lista em `<pasta-de-trabalho>/selecao.json` como `{"personas": ["id", ...]}`. A lista `personas` da saída é só a sugestão padrão.
 4. Leia `RAIZ/_rubrica.md` (regras e formatos) e `RAIZ/_mediador.md`. Não leia as 36 fichas: cada agente lê só a sua.
 
+## Idioma (detectado, sem configuração)
+Veja em que idioma o usuário escreveu o pedido (e as variantes) e use esse idioma em tudo: o resumo para o usuário, o que as personas, os revisores e o mediador escrevem, e o rótulo das variantes. Em cada brief, acrescente a linha `Idioma da resposta: <idioma>` (por exemplo, "inglês"). A linha de números e o formato da rubrica não mudam. As fichas e os nomes dos grupos ficam em português, porque as personas são brasileiras: se a decisão for para outro país, diga isso no limite ("hipótese de público brasileiro"). O visor traduz sozinho a tela, pelo idioma do navegador (botão PT | EN no topo, ou `?lang=en`); o texto das personas aparece no idioma em que foi escrito.
+
 ## Pasta de trabalho
 Crie uma pasta nova por painel (ex.: `painel-AAAA-MM-DD-hhmm`, no diretório temporário da sessão) com `rodada1/`, `revisores/` e, só se for rodar, `rodada2/` e `rodada3/`. O visor lê exatamente estes nomes: `selecao.json` (só no modo automático), `rodadaN/<id>.md` (uma resposta por persona), `revisores/<id-do-revisor>.md` e `mediador.md`.
 

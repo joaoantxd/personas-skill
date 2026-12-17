@@ -7,7 +7,7 @@
       "name": "painel-personas",
       "source": "./plugins/painel-personas",
       "description": "Painel de personas fictícias que reagem, debatem e chegam a consenso com mediador e revisores.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "category": "marketing"
     }
   ]

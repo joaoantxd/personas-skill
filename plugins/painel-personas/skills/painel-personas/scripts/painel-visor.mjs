@@ -122,7 +122,7 @@ const lerCorpo = (req) => new Promise((ok, erro) => {
 
 let ultima = Date.now();
 const hostsOk = new Set([`127.0.0.1:${PORTA}`, `localhost:${PORTA}`]);
-const estaticos = { '/': 'index.html', '/config': 'config.html', '/base.js': 'base.js', '/base.css': 'base.css' };
+const estaticos = { '/': 'index.html', '/config': 'config.html', '/base.js': 'base.js', '/i18n.js': 'i18n.js', '/base.css': 'base.css' };
 const tipos = { html: 'text/html', js: 'text/javascript', css: 'text/css' };
 
 const srv = http.createServer(async (req, res) => {

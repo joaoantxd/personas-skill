@@ -131,6 +131,10 @@ Para abrir só a configuração: `node scripts/painel-visor.mjs --dominio market
 
 Especialistas **opinam do ofício, não representam o público**: o que o público para para ver nem sempre é o que o diretor de arte aprova. O mediador explica esse conflito.
 
+## Idioma
+
+Não há nada para configurar: o Claude **detecta o idioma em que você escreve** e as personas, os revisores e o mediador respondem nele (a linha de números e o formato não mudam). A tela do visor segue o idioma do navegador (botão **PT | EN** no topo, ou `?lang=en`). As fichas e os nomes dos grupos ficam em português, porque as personas são brasileiras: numa decisão para outro país, o painel avisa que o resultado é hipótese de público brasileiro.
+
 ## Criar suas personas e domínios
 
 **Editar ou criar uma persona:** pela tela Configurar, ou copie `_modelo-ficha.md` para a pasta do bloco. O cabeçalho (`id`, `nome`, `bloco`, `aderencia`, `resumo`...) é o que os scripts leem; `aderencia` (alta, media, baixa, nenhuma) é o peso na média.

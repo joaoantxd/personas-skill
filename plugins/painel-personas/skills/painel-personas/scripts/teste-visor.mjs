@@ -2,7 +2,7 @@
 // Autoteste do visor: sobe o servidor numa porta livre com uma pasta de trabalho falsa e confere total esperado, voto final e rota de encerrar.
 // Uso: node teste-visor.mjs   (sai com código 1 se algo falhar)
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -37,6 +37,11 @@ try {
   assert.equal(e.final.n, 3, 'resposta sem números não pode tirar a persona do final');
   assert.equal(e.final.stats.geral.A, 11.7, 'a média final usa o último voto válido de cada persona'); // (10 + 5 + 20) / 3
   assert.equal(e.rodadas.length, 2);
+  for (const rota of ['i18n.js', 'base.js']) assert.equal((await fetch(`http://127.0.0.1:${porta}/${rota}`)).status, 200, rota + ' deve ser servido');
+  // tradução: a tela em inglês não pode deixar texto fixo em português
+  const i18n = readFileSync(join(AQUI, '..', 'visor', 'i18n.js'), 'utf8');
+  for (const pagina of ['index.html', 'config.html']) assert.ok(readFileSync(join(AQUI, '..', 'visor', pagina), 'utf8').includes('/i18n.js'), pagina + ' deve carregar o i18n.js');
+  assert.ok(i18n.includes("'Decisão do painel': 'Panel decision'") && i18n.includes("'Salvo. Vale para o próximo painel.'"), 'dicionário do inglês incompleto');
   const r = await fetch(`http://127.0.0.1:${porta}/api/encerrar`, { method: 'POST' });
   assert.equal(r.status, 403, 'alteração sem o cabeçalho X-Painel deve ser recusada');
   console.log('ok: visor');
