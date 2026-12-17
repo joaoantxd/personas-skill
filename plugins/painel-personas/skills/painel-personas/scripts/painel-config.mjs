@@ -9,4 +9,8 @@ const dom = resolverDominio(process.argv[process.argv.indexOf('--dominio') + 1])
 if (!process.argv.includes('--dominio') || !dom) { console.error('uso: painel-config.mjs --dominio <nome-ou-pasta-do-dominio> | --listar (domínio não encontrado?)'); process.exit(1); }
 const e = efetivo(dom);
 if (e.agentesRodada1 > e.limiteAgentes) console.error(`aviso: a rodada 1 usa ${e.agentesRodada1} agentes, acima do limite de ${e.limiteAgentes} configurado. Avise o usuário antes de rodar.`);
+// Estimativa de agentes (não de tokens): rodada 1 = personas + revisores; completo soma a rodada 2 (um por persona), ~40% na rodada 3 e o mediador.
+const n = e.agentesRodada1 - e.revisores.length;
+e.estimativa = { agentesModoRapido: e.agentesRodada1, agentesModoCompletoAprox: e.agentesRodada1 + n + Math.ceil(n * 0.4) + 1 };
+console.error(`estimativa: ~${e.estimativa.agentesModoRapido} agentes no modo rápido, ~${e.estimativa.agentesModoCompletoAprox} no completo. Diga isso ao usuário antes de rodar.`);
 console.log(JSON.stringify(e, null, 1));

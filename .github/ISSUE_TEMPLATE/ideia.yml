@@ -1,0 +1,11 @@
+name: Ideia ou domínio novo
+description: Sugestão de melhoria, persona ou domínio (RH, saúde, jurídico...)
+labels: [enhancement]
+body:
+  - type: textarea
+    id: ideia
+    attributes:
+      label: O que você gostaria de poder fazer
+      description: Qual decisão você quer tomar com o painel e que blocos de pessoas ajudariam.
+    validations:
+      required: true

@@ -105,6 +105,10 @@ Ao rodar um painel, o Claude abre `http://127.0.0.1:4173`. A tela roda **só no 
 | **Acompanhar** | As personas respondendo em tempo real, as tabelas de cada rodada, a média das rodadas, o resultado **Final** (último voto de cada persona), o resultado por grupo, os revisores, o resumo do mediador e a **Decisão** em destaque. |
 | **Configurar** | Quem participa (IA escolhe ou você escolhe), painéis prontos, rápido ou completo, limite de agentes, modelo e **edição das fichas** (alterar, criar e reverter). |
 
+![Aba Acompanhar do visor, com um painel de demonstração concluído](docs/visor-acompanhar.png)
+
+Uma execução real completa (padaria fictícia, 4 aberturas de anúncio, 18 personas + 2 revisores) está em [`examples/padaria-demo.md`](examples/padaria-demo.md).
+
 O visor fica aberto até o painel decidir e se desliga sozinho 10 minutos depois. Suas escolhas e fichas editadas ficam em `~/.painel-personas`, então **sobrevivem a atualizações** da skill.
 
 Para abrir só a configuração: `node scripts/painel-visor.mjs --dominio marketing-design` (na pasta da skill). Para rever um painel gravado, acrescente a pasta de trabalho e `--reproduzir`.
@@ -157,7 +161,7 @@ plugins/painel-personas/
     _rubrica.md          regras e formato de resposta das personas
     _mediador.md         formato da decisão
     _modelo-ficha.md     modelo para novas personas
-    scripts/             consolidar, painel-config, painel-visor, teste-visor, lib-painel (Node)
+    scripts/             consolidar, painel-config, painel-visor, validar-fichas, testes, lib-painel (Node)
     visor/               telas do localhost (Acompanhar e Configurar)
     dominios/marketing-design/
 ```
@@ -166,11 +170,15 @@ plugins/painel-personas/
 
 ```powershell
 claude plugin validate .
+node plugins/painel-personas/skills/painel-personas/scripts/teste-nucleo.mjs
 node plugins/painel-personas/skills/painel-personas/scripts/teste-visor.mjs
+node plugins/painel-personas/skills/painel-personas/scripts/validar-fichas.mjs --dominio marketing-design
 node plugins/painel-personas/skills/painel-personas/scripts/painel-config.mjs --dominio marketing-design
 ```
 
-O autoteste sobe o visor numa porta livre com uma pasta de trabalho falsa e confere o total esperado, o voto final e a rota de encerrar.
+O `teste-nucleo` cobre a leitura das fichas, a ponderação e a linha de números; o `validar-fichas` confere as fichas de um domínio. Uma GitHub Action roda tudo isso e barra segredo e domínio privado. Veja o [CONTRIBUTING.md](CONTRIBUTING.md) e o [CHANGELOG](CHANGELOG.md).
+
+O autoteste do visor sobe o visor numa porta livre com uma pasta de trabalho falsa e confere o total esperado, o voto final e a rota de encerrar.
 
 ## Limites
 

@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Sintaxe dos scripts
+        run: for f in plugins/painel-personas/skills/painel-personas/scripts/*.mjs; do node --check "$f"; done
+      - name: Autotestes
+        run: |
+          node plugins/painel-personas/skills/painel-personas/scripts/teste-nucleo.mjs
+          node plugins/painel-personas/skills/painel-personas/scripts/teste-visor.mjs
+      - name: Domínio de exemplo sem erro
+        run: node plugins/painel-personas/skills/painel-personas/scripts/validar-fichas.mjs --dominio marketing-design
+
+  privacidade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Barra segredo, dado pessoal e domínio privado no repositório público
+        run: |
+          fail=0
+          if git ls-files | grep -E '^(privado/|plugins/.*/dominios/contabilidade/)'; then echo "::error::pasta privada versionada"; fail=1; fi
+          if git ls-files -z | xargs -0 grep -nIE 'gh[opsu]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{32,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----' ; then echo "::error::possível segredo"; fail=1; fi
+          if git ls-files -z | xargs -0 grep -nIE '[0-9]{3}\.[0-9]{3}\.[0-9]{3}-[0-9]{2}|[0-9]{2}\.[0-9]{3}\.[0-9]{3}/[0-9]{4}-[0-9]{2}' ; then echo "::error::possível CPF ou CNPJ"; fail=1; fi
+          exit $fail

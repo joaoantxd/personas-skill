@@ -12,7 +12,7 @@ Contas e push do GitHub: ver `_Geral/Infraestrutura e Contas.md` no cofre (nunca
 
 ## Comandos
 
-- Validar: `claude plugin validate .` (na raiz), `node plugins/painel-personas/skills/painel-personas/scripts/teste-visor.mjs` (autoteste do visor) e `node plugins/painel-personas/skills/painel-personas/scripts/painel-config.mjs --dominio marketing-design`.
+- Validar: `claude plugin validate .` (na raiz), `node plugins/painel-personas/skills/painel-personas/scripts/teste-visor.mjs` (autoteste do visor), `teste-nucleo.mjs` e `validar-fichas.mjs --dominio marketing-design` e `node plugins/painel-personas/skills/painel-personas/scripts/painel-config.mjs --dominio marketing-design`.
 - Domínios: `node plugins/painel-personas/skills/painel-personas/scripts/painel-config.mjs --listar`. `--dominio` aceita o nome ou a pasta.
 - Testar instalação: `claude plugin marketplace add joaoantxd/personas-skill` e `claude plugin install painel-personas@personas-skill` (remover depois, para não duplicar com a cópia do cérebro).
 

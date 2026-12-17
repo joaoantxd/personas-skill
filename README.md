@@ -108,6 +108,10 @@ When a panel runs, Claude opens `http://127.0.0.1:4173`. The screen runs **only 
 | **Acompanhar** (Follow) | Personas answering in real time, the table for each round, the average across rounds, the **Final** result (each persona's last vote), the result by group, the reviewers, the mediator's summary and the **Decision** highlighted. |
 | **Configurar** (Settings) | Who joins (AI picks or you pick), ready-made panels, fast or full, agent limit, model and **profile editing** (edit, create and revert). |
 
+![Follow tab of the viewer, with a finished demo panel](docs/visor-acompanhar.png)
+
+A complete real run (fictitious bakery, 4 ad openings, 18 personas + 2 reviewers) is in [`examples/padaria-demo.md`](examples/padaria-demo.md).
+
 The viewer stays open until the panel decides and shuts itself down 10 minutes later. Your choices and edited profiles live in `~/.painel-personas`, so they **survive updates** of the skill.
 
 To open only the settings: `node scripts/painel-visor.mjs --dominio marketing-design` (in the skill folder). To replay a saved panel, add the work folder and `--reproduzir`.
@@ -160,7 +164,7 @@ plugins/painel-personas/
     _rubrica.md          rules and answer format for the personas
     _mediador.md         format of the decision
     _modelo-ficha.md     template for new personas
-    scripts/             consolidar, painel-config, painel-visor, teste-visor, lib-painel (Node)
+    scripts/             consolidar, painel-config, painel-visor, validar-fichas, testes, lib-painel (Node)
     visor/               localhost screens (Acompanhar and Configurar)
     dominios/marketing-design/
 ```
@@ -169,11 +173,15 @@ plugins/painel-personas/
 
 ```powershell
 claude plugin validate .
+node plugins/painel-personas/skills/painel-personas/scripts/teste-nucleo.mjs
 node plugins/painel-personas/skills/painel-personas/scripts/teste-visor.mjs
+node plugins/painel-personas/skills/painel-personas/scripts/validar-fichas.mjs --dominio marketing-design
 node plugins/painel-personas/skills/painel-personas/scripts/painel-config.mjs --dominio marketing-design
 ```
 
-The self-test starts the viewer on a free port with a fake work folder and checks the expected total, the final vote and the shutdown route.
+`teste-nucleo` covers reading profiles, weighting and the numbers line; `validar-fichas` checks the profiles of a domain. A GitHub Action runs all of this and blocks secrets and private domains. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [CHANGELOG](CHANGELOG.md).
+
+The viewer self-test starts the viewer on a free port with a fake work folder and checks the expected total, the final vote and the shutdown route.
 
 ## Limits
 
