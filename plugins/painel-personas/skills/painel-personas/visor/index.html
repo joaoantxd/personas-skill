@@ -3,79 +3,67 @@
 <title>Painel de personas · Acompanhar</title>
 <link rel="stylesheet" href="/base.css">
 <style>
-.corpo{display:grid;grid-template-columns:290px 1fr;min-height:calc(100vh - 62px)}
-@media(max-width:860px){.corpo{grid-template-columns:1fr}}
-aside{padding:26px 26px 40px 36px;border-right:1px solid var(--linha);position:sticky;top:0;align-self:start;height:100vh;overflow:auto}
-aside section{margin-bottom:28px}
-aside .rotulo{display:block;margin-bottom:9px}
-.rod a{font:14px var(--ui);margin-right:14px;color:var(--suave);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px;cursor:pointer}
-.rod a.on{color:var(--tinta);border-color:var(--tinta)}
-.fio{height:3px;background:var(--linha2);margin-top:8px}.fio i{display:block;height:100%;background:var(--tinta);transition:width .5s}
-.tab{width:100%;border-collapse:collapse;font:14px var(--ui)}
-.tab th{font:600 11px var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--suave);text-align:right;padding:0 0 6px;border-bottom:1px solid var(--tinta)}
-.tab th:first-child,.tab td:first-child{text-align:left}
-.tab td{text-align:right;padding:6px 0;border-bottom:1px solid var(--linha2);font-family:var(--mono);font-size:13.5px}
-.tab td:first-child{font-family:var(--ui)}
-.tab td+td,.tab th+th{padding-left:12px}
-.tab .lid td{font-weight:700}
-main{padding:30px 44px 90px;max-width:900px}
-.ent{display:grid;grid-template-columns:44px 1fr;gap:0 6px;padding:16px 0;border-bottom:1px solid var(--linha2);animation:entra .5s}
-@keyframes entra{from{opacity:0}to{opacity:1}}
-.num{font:13px var(--mono);color:var(--suave);padding-top:5px}
-.ent h3{font-size:18px;display:flex;gap:12px;align-items:baseline}
-.ent p{margin:5px 0 8px}
-.votos{font:14px var(--mono);display:flex;gap:18px;color:var(--suave)}
-.votos span.w{font-weight:700;border-bottom:2px solid currentColor}
-details{margin-top:8px;font:14px var(--ui);color:var(--suave)}details summary{cursor:pointer}
-details div{white-space:pre-wrap;font:15px/1.55 var(--serifa);color:var(--tinta);margin-top:8px;padding-left:14px;border-left:2px solid var(--linha)}
-.bloco-txt{margin:26px 0 0;padding:16px 20px;background:var(--folha);border:1px solid var(--linha);font-size:16px}
-.bloco-txt .rotulo{margin-bottom:10px;display:block}.bloco-txt .tit{display:block;margin-top:10px}
-.decisao{margin:30px 0 0;padding:20px 24px;background:var(--folha);border:4px double var(--tinta);font-size:18px}
-.decisao .rotulo{color:var(--tinta);display:block;margin-bottom:10px}
-.decisao.sem{border-color:var(--lapis)}.decisao.sem .rotulo{color:var(--lapis)}
-.vazio{color:var(--suave);padding:60px 0;font-size:18px}
+.pg{max-width:1040px;margin:0 auto;padding:26px 28px 90px}
+.resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:18px}
+.num{padding:18px 22px}.num .v{font-size:44px;font-weight:700;line-height:1.1;margin-top:4px}.num .s{color:var(--mut);font-size:15px}
+.num.lid{border:2px solid currentColor}
+.prog .barra{height:10px;background:var(--bd2);border-radius:9px;margin:12px 0 6px;overflow:hidden}.prog .barra i{display:block;height:100%;background:var(--pri);transition:width .5s}
+.linha2{display:flex;gap:10px;align-items:center;margin:20px 0 14px;flex-wrap:wrap}
+.linha2 .rod button{padding:8px 16px}.linha2 .rod button.on{background:var(--tx);color:#fff;border-color:var(--tx)}
+.linha2 .dir{margin-left:auto}
+.tab{width:100%;border-collapse:collapse;font-size:16px}.tab th{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);text-align:right;padding:0 0 8px}.tab td{text-align:right;padding:9px 0;border-top:1px solid var(--bd2)}.tab th:first-child,.tab td:first-child{text-align:left}.tab td+td,.tab th+th{padding-left:14px}
+.ent{padding:18px 22px;margin-bottom:12px;animation:entra .4s}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ent .cab{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ent h3{font-size:19px}
+.chip{font-size:13px;font-weight:600;color:var(--mut);background:var(--bg);padding:3px 10px;border-radius:99px}
+.ent p{margin:8px 0 12px;font-size:17px}
+.votos{display:flex;gap:10px;flex-wrap:wrap}.vt{font-weight:700;padding:4px 12px;border-radius:8px;background:var(--bg);color:var(--mut);font-size:16px}.vt.w{color:#fff}
+details.r{margin-top:12px;color:var(--mut)}details.r summary{cursor:pointer;font-weight:600;color:var(--pri)}details.r div{white-space:pre-wrap;color:var(--tx);margin-top:10px;padding-left:14px;border-left:3px solid var(--bd)}
+.txt{padding:20px 24px;margin:18px 0 0;font-size:17px}.txt .rotulo{display:block;margin-bottom:8px}.txt .tit{display:block;margin-top:10px}
+.decisao{margin:22px 0 0;padding:24px 28px;background:var(--ok-bg);border:2px solid var(--ok);border-radius:16px;font-size:19px}
+.decisao .rotulo{display:block;color:var(--ok);margin-bottom:10px;font-size:14px}
+.decisao.sem{background:var(--warn-bg);border-color:var(--warn)}.decisao.sem .rotulo{color:var(--warn)}
+.aviso{background:var(--ok-bg);border:1px solid var(--ok);color:var(--ok);border-radius:12px;padding:12px 18px;margin-bottom:16px;font-weight:600;display:none}.aviso a{color:var(--ok)}
+.vazio{padding:56px 20px;text-align:center;color:var(--mut);font-size:18px}.vazio a{font-weight:600}
 </style></head><body>
 <div id="topo"></div>
-<div class="corpo">
-<aside>
-  <section><span class="rotulo">Rodada</span><div class="rod" id="rod"></div></section>
-  <section><span class="rotulo" id="qp">Quem respondeu</span><div class="fio"><i id="fio" style="width:0"></i></div></section>
-  <section><span class="rotulo">Placar (média)</span><div id="placar"></div></section>
-  <section><span class="rotulo">Por bloco</span><div id="blk"></div></section>
-  <section><button class="sec" onclick="encerrar()">Encerrar o visor</button></section>
-</aside>
-<main id="feed"></main>
+<div class="pg">
+  <div class="aviso" id="aviso">Decisão pronta. <a href="#dec">Ir para a decisão ↓</a></div>
+  <div class="resumo" id="resumo"></div>
+  <div class="linha2"><span class="rotulo">Rodada</span><span class="rod" id="rod"></span><span id="nrod" style="color:var(--mut);font-size:15px"></span><span class="dir"><button onclick="encerrar()">Encerrar o visor</button></span></div>
+  <div class="card" id="blkc" style="margin-bottom:18px;display:none"><span class="rotulo">Média por grupo</span><div id="blk" style="margin-top:10px"></div></div>
+  <div id="feed"></div>
 </div>
 <script src="/base.js"></script>
 <script>
 const V=Visor;let aba=null,vistos=new Set(),seguir=true,ultimo=null;
 V.cabecalho('acompanhar','');
 const feed=()=>document.getElementById('feed');
-window.addEventListener('scroll',()=>{seguir=document.documentElement.scrollHeight-window.scrollY-window.innerHeight<160});
-async function encerrar(){if(!confirm('Encerrar o visor? A tela de configuração também sai do ar até o próximo painel.'))return;try{await V.enviar('POST','/api/encerrar')}catch{}document.body.innerHTML='<p class="vazio" style="padding:60px 40px">Visor encerrado. Ele liga de novo sozinho quando o Claude rodar um painel.</p>'}
-function votosHtml(r,vars){const w=V.primeira(r.votos);return Object.entries(r.votos).map(([k,v])=>`<span class="${k===w?'w':''}" style="${k===w?'color:'+V.cor(k,vars):''}">${k} ${V.num(v)}</span>`).join('')}
+window.addEventListener('scroll',()=>{seguir=document.documentElement.scrollHeight-window.scrollY-window.innerHeight<200});
+async function encerrar(){if(!confirm('Encerrar o visor? A tela de configuração também sai do ar até o próximo painel.'))return;try{await V.enviar('POST','/api/encerrar')}catch{}document.body.innerHTML='<p class="vazio">Visor encerrado. Ele liga de novo sozinho quando o Claude rodar um painel.</p>'}
+function votosHtml(r,vars){const w=V.primeira(r.votos);return Object.entries(r.votos).map(([k,v])=>`<span class="vt ${k===w?'w':''}" style="${k===w?'background:'+V.cor(k,vars):''}">${k} ${V.num(v)}</span>`).join('')}
 function render(e){
   ultimo=e;const vars=e.variantes;
   if(aba===null||!e.rodadas.some(r=>r.n===aba))aba=e.rodadas.length?e.rodadas[e.rodadas.length-1].n:1;
   const ro=e.rodadas.find(r=>r.n===aba)||{respostas:[],stats:null,esperado:e.total},s=ro.stats;
-  document.getElementById('sub').textContent=e.semPasta?'sem painel em andamento':e.titulo+(e.reproduzindo?' · reproduzindo':e.fim?' · concluído':' · em andamento');
-  document.getElementById('rod').innerHTML=e.rodadas.map(r=>`<a class="${r.n===aba?'on':''}" onclick="aba=${r.n};vistos.clear();feed().innerHTML='';render(ultimo)">${r.n}</a>`).join('')||'<span class="rotulo">–</span>';
-  const feitos=ro.respostas.length,tot=ro.esperado||feitos;
-  document.getElementById('qp').textContent=feitos?`Quem respondeu · ${feitos}${ro.esperado?' de '+tot:''}`:'Quem respondeu';
-  document.getElementById('fio').style.width=(tot?feitos/tot*100:0)+'%';
-  const lider=s&&vars.slice().sort((a,b)=>s.geral[b]-s.geral[a])[0];
-  document.getElementById('placar').innerHTML=s?`<table class="tab"><tr><th></th><th>média</th><th>pond.</th><th>1ª</th></tr>${vars.map(v=>`<tr class="${v===lider?'lid':''}"><td style="color:${V.cor(v,vars)}">${v}</td><td>${V.num(s.geral[v])}</td><td>${V.num(s.ponderada[v])}</td><td>${s.primeira[v]}</td></tr>`).join('')}</table>`:'<span class="rotulo">sem números ainda</span>';
-  document.getElementById('blk').innerHTML=s?`<table class="tab"><tr><th></th>${vars.map(v=>`<th style="color:${V.cor(v,vars)}">${v}</th>`).join('')}</tr>${Object.entries(s.porBloco).map(([b,o])=>`<tr><td>${V.nomeBloco(b)} <span style="color:var(--suave)">${o.n}</span></td>${vars.map(v=>`<td>${V.num(o[v])}</td>`).join('')}</tr>`).join('')}</table>`:'';
+  document.getElementById('sub').textContent=e.semPasta?'nenhum painel em andamento':e.titulo+(e.reproduzindo?' · reproduzindo':e.fim?' · concluído':' · em andamento');
+  document.getElementById('rod').innerHTML=e.rodadas.map(r=>`<button class="${r.n===aba?'on':''}" onclick="aba=${r.n};vistos.clear();feed().innerHTML='';render(ultimo)">${r.n}</button>`).join(' ')||'<span style="color:var(--mut)">–</span>';
+  document.getElementById('nrod').textContent=aba===1?'cada persona sozinha':aba===2?'depois de ler as reações das outras':'só quem discordou da maioria respondeu: a nota não representa o painel inteiro';
+  const feitos=ro.respostas.length,tot=ro.esperado||feitos,lider=s&&vars.slice().sort((a,b)=>s.geral[b]-s.geral[a])[0];
+  document.getElementById('resumo').innerHTML=(e.semPasta?'':`<div class="card prog num"><span class="rotulo">Responderam</span><div class="v">${feitos}${ro.esperado?`<span style="font-size:22px;color:var(--mut)"> de ${tot}</span>`:''}</div><div class="barra"><i style="width:${tot?feitos/tot*100:0}%"></i></div></div>`)+(s?vars.map(v=>`<div class="card num ${v===lider?'lid':''}" style="color:${V.cor(v,vars)}"><span class="rotulo" style="color:inherit">Capa ${v}${v===lider?' · na frente':''}</span><div class="v">${V.num(s.geral[v])}</div><div class="s" style="color:var(--mut)">nota média · ${s.primeira[v]} escolhas em 1º</div></div>`).join(''):'');
+  document.getElementById('aviso').style.display=e.mediador?'block':'none';
+  document.getElementById('blkc').style.display=s?'block':'none';
+  document.getElementById('blk').innerHTML=s?`<table class="tab"><tr><th></th>${vars.map(v=>`<th style="color:${V.cor(v,vars)}">${v}</th>`).join('')}</tr>${Object.entries(s.porBloco).map(([b,o])=>`<tr><td>${V.nomeBloco(b)} <span style="color:var(--mut)">(${o.n})</span></td>${vars.map(v=>`<td>${V.num(o[v])}</td>`).join('')}</tr>`).join('')}</table>`:'';
   const f=feed();
-  if(!ro.respostas.length&&!e.revisores.length&&!f.children.length)f.innerHTML=e.semPasta?'<p class="vazio">Nenhum painel em andamento. Para ajustar quem entra, as rodadas e as fichas, abra <b>Configurar</b>. Para acompanhar, peça ao Claude para rodar o painel.</p>':'<p class="vazio">Aguardando as personas começarem a responder…</p>';
-  ro.respostas.forEach((r,i)=>{const k=aba+r.id;if(vistos.has(k))return;vistos.add(k);f.querySelector('.vazio')?.remove();
-    const d=document.createElement('article');d.className='ent';
-    d.innerHTML=`<div class="num">${String(i+1).padStart(2,'0')}</div><div><h3>${V.esc(r.nome)} <span class="rotulo">${V.nomeBloco(r.bloco)}</span></h3><p>${V.esc(r.trecho)}</p><div class="votos">${votosHtml(r,vars)}</div><details><summary>resposta inteira</summary><div>${V.esc(r.texto)}</div></details></div>`;f.appendChild(d)});
-  for(const r of e.revisores){const k='rev'+r.id;if(vistos.has(k))continue;vistos.add(k);const d=document.createElement('section');d.className='bloco-txt';d.innerHTML=`<span class="rotulo">Parecer do revisor · ${V.esc(r.nome)}</span>${V.md(r.texto)}`;f.appendChild(d)}
+  if(!ro.respostas.length&&!e.revisores.length&&!f.children.length)f.innerHTML=e.semPasta?'<div class="card vazio">Nenhum painel em andamento.<br>Para escolher quem participa, as rodadas e as fichas, abra <a href="/config">Configurar</a>.<br>Para acompanhar um painel, peça ao Claude para rodá-lo.</div>':'<div class="card vazio">Aguardando as personas começarem a responder…</div>';
+  ro.respostas.forEach(r=>{const k=aba+r.id;if(vistos.has(k))return;vistos.add(k);f.querySelector('.vazio')?.remove();
+    const d=document.createElement('article');d.className='card ent';
+    d.innerHTML=`<div class="cab"><h3>${V.esc(r.nome)}</h3><span class="chip">${V.nomeBloco(r.bloco)}</span></div><p>${V.esc(r.trecho)}</p><div class="votos">${votosHtml(r,vars)}</div><details class="r"><summary>Ler a resposta inteira</summary><div>${V.esc(r.texto)}</div></details>`;f.appendChild(d)});
+  for(const r of e.revisores){const k='rev'+r.id;if(vistos.has(k))continue;vistos.add(k);const d=document.createElement('section');d.className='card txt';d.innerHTML=`<span class="rotulo">Parecer do revisor · ${V.esc(r.nome)}</span>${V.md(r.texto)}`;f.appendChild(d)}
   if(e.mediador&&!vistos.has('med')){vistos.add('med');
     const partes=e.mediador.split(/\n(?=\*\*\d+\.)/),dec=partes.find(p=>/^\*\*\d+\.\s*Decis/i.test(p)),resto=partes.filter(p=>p!==dec).join('\n');
-    const m=document.createElement('section');m.className='bloco-txt';m.innerHTML=`<span class="rotulo">Resumo do mediador</span>${V.md(resto)}`;f.appendChild(m);
-    const d=document.createElement('section');d.className='decisao'+(dec?'':' sem');
+    const m=document.createElement('section');m.className='card txt';m.innerHTML=`<span class="rotulo">Resumo do mediador</span>${V.md(resto)}`;f.appendChild(m);
+    const d=document.createElement('section');d.id='dec';d.className='decisao'+(dec?'':' sem');
     d.innerHTML=dec?`<span class="rotulo">Decisão do painel</span>${V.md(dec.replace(/^\*\*\d+\.\s*Decis[^*]*\*\*\s*/i,''))}`:'<span class="rotulo">Sem decisão</span>O mediador não apontou uma decisão. O painel não está concluído: peça ao mediador a decisão recomendada.';
     f.appendChild(d)}
   if(seguir)window.scrollTo(0,document.documentElement.scrollHeight);

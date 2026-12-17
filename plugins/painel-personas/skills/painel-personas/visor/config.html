@@ -3,129 +3,153 @@
 <title>Painel de personas · Configurar</title>
 <link rel="stylesheet" href="/base.css">
 <style>
-.pagina{max-width:1080px;margin:0 auto;padding:26px 36px 120px}
-.abas{display:flex;gap:26px;border-bottom:1px solid var(--linha);margin-bottom:26px}
-.abas a{font:15px var(--ui);color:var(--suave);padding:6px 0 10px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}.abas a.on{color:var(--tinta);border-color:var(--tinta)}
-h2{font-size:21px;margin:0 0 6px}.nota{font:14px/1.5 var(--ui);color:var(--suave);margin:0 0 18px;max-width:680px}
-.linha{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.linha label{font:14px var(--ui);color:var(--suave)}
-.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px 34px;margin:6px 0 22px}
-.grade h3{font:600 11.5px var(--ui);letter-spacing:.09em;text-transform:uppercase;color:var(--suave);padding-bottom:6px;border-bottom:1px solid var(--tinta);margin-bottom:6px}
-.grade label{display:flex;gap:9px;align-items:baseline;padding:4px 0;font-size:16px;cursor:pointer;border-bottom:1px solid var(--linha2)}
-.grade label small{font:12px var(--ui);color:var(--suave);margin-left:auto}
-input[type=checkbox],input[type=radio]{accent-color:var(--tinta);width:15px;height:15px;margin:0;transform:translateY(2px)}
-.conta{font:15px var(--ui);padding:10px 14px;border:1px solid var(--linha);background:var(--folha);display:inline-block;margin-bottom:8px}.conta.alerta{border-color:var(--lapis);color:var(--lapis)}
-.modos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:24px}
-.modo{border:1px solid var(--linha);background:var(--folha);padding:14px 18px;cursor:pointer;display:block}.modo.on{border:2px solid var(--tinta);padding:13px 17px}
-.modo b{font-size:18px}.modo p{margin:6px 0 0;font:14px/1.5 var(--ui);color:var(--suave)}.modo input{margin-right:8px}
-.fichas{display:grid;grid-template-columns:270px 1fr;gap:30px}@media(max-width:860px){.fichas{grid-template-columns:1fr}}
-.lista h3{font:600 11.5px var(--ui);letter-spacing:.09em;text-transform:uppercase;color:var(--suave);margin:16px 0 4px;padding-bottom:5px;border-bottom:1px solid var(--tinta)}.lista h3:first-child{margin-top:0}
-.lista a{display:flex;justify-content:space-between;padding:5px 6px;cursor:pointer;border-bottom:1px solid var(--linha2);font-size:16px}.lista a:hover{background:var(--folha)}.lista a.on{background:var(--folha);box-shadow:inset 3px 0 0 var(--tinta)}
-.lista em{font:normal 11px var(--ui);color:var(--lapis);align-self:center}
-textarea{width:100%;height:520px;font:15px/1.55 var(--mono);resize:vertical;background:var(--folha)}
-.msg{font:14px var(--ui);margin-left:6px}.msg.ok{color:var(--verde)}.msg.erro{color:var(--lapis)}
-.barra{position:fixed;left:0;right:0;bottom:0;background:var(--folha);border-top:1px solid var(--tinta);padding:12px 36px;display:flex;gap:14px;align-items:center;justify-content:flex-end}
-.barra .msg{margin-right:auto}
-.vazio{color:var(--suave);font:15px var(--ui)}
+.pg{max-width:980px;margin:0 auto;padding:30px 28px 130px}
+.voltar{margin:0 0 14px -6px}
+h2.t{font-size:28px;font-weight:700;margin-bottom:6px}.sub2{color:var(--mut);margin-bottom:24px;max-width:700px}
+.agora{background:var(--pri-bg);border:1px solid #c9d8f8;border-radius:14px;padding:16px 22px;margin:8px 0 26px}
+.agora b{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--pri);margin-bottom:4px}
+.agora span{font-size:18px}
+.tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.op{display:flex;flex-direction:column;gap:10px;text-align:left;padding:24px;border-radius:16px;min-height:200px;font-weight:400}
+.op:hover{border-color:var(--pri);box-shadow:0 0 0 1px var(--pri)}
+.op .n{width:34px;height:34px;border-radius:50%;background:var(--pri);color:#fff;font-weight:700;display:grid;place-items:center}
+.op h3{font-size:21px}.op p{color:var(--mut);font-size:16px}.op .val{margin-top:auto;font-weight:600;color:var(--tx);font-size:16px}
+.presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:22px}
+.pre{text-align:left;padding:18px 20px;border-radius:14px;font-weight:400;border:2px solid var(--bd)}
+.pre.on{border-color:var(--pri);background:var(--pri-bg)}.pre b{display:block;font-size:19px}.pre span{color:var(--mut);font-size:15px}
+details.aj{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:6px 22px;margin-bottom:18px}
+details.aj summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0}
+.grp{margin:6px 0 22px}.grp h4{margin:0 0 6px;font-size:16px;display:flex;align-items:center;gap:8px}.grp h4 span{margin-left:auto}
+.grp label{display:flex;align-items:center;gap:12px;padding:9px 6px;font-size:17px;border-bottom:1px solid var(--bd2);cursor:pointer}
+.grp label small{margin-left:auto;color:var(--mut);font-size:14px}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--pri);margin:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 34px}
+.barra{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);padding:14px 28px;display:flex;gap:18px;align-items:center;justify-content:center;z-index:20}
+.barra .in{max-width:924px;width:100%;display:flex;gap:18px;align-items:center}
+.barra .conta{font-size:17px;font-weight:600}.barra .conta.alerta{color:var(--warn)}
+.msg{font-weight:600;margin-left:auto}.msg.ok{color:var(--ok)}.msg.erro{color:var(--warn)}
+.modos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:22px}
+.modo{text-align:left;font-weight:400;padding:22px;border-radius:16px;border:2px solid var(--bd)}.modo.on{border-color:var(--pri);background:var(--pri-bg)}
+.modo b{font-size:22px;display:block}.modo em{font-style:normal;font-size:13px;font-weight:700;color:var(--ok);background:var(--ok-bg);padding:2px 9px;border-radius:99px;margin-left:8px;vertical-align:3px}.modo p{margin-top:8px;color:var(--mut)}
+.linha{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:10px 0}.linha label{color:var(--mut)}
+.fichas{display:grid;grid-template-columns:300px 1fr;gap:24px}@media(max-width:820px){.fichas{grid-template-columns:1fr}}
+.lista{max-height:640px;overflow:auto;padding:12px}.lista h4{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:14px 6px 4px}
+.lista a{display:flex;justify-content:space-between;padding:10px 12px;border-radius:8px;cursor:pointer;font-size:17px}.lista a:hover{background:var(--bg)}.lista a.on{background:var(--pri-bg);color:var(--pri);font-weight:600}
+.lista em{font-style:normal;font-size:12px;font-weight:700;color:var(--c1);align-self:center}
+textarea{width:100%;height:480px;font:15px/1.55 var(--mono);resize:vertical}
+.nova{background:var(--bg);border-radius:12px;padding:14px;margin:0 0 12px}
 </style></head><body>
 <div id="topo"></div>
-<div class="pagina">
-  <div class="abas" id="abas"></div>
-  <div id="conteudo"></div>
-</div>
-<div class="barra"><span class="msg" id="msg"></span><span class="nota" style="margin:0" id="resumo"></span><button id="salvar" onclick="salvarTudo()">Salvar configuração</button></div>
+<div class="pg" id="pg"></div>
+<div class="barra" id="barra" style="display:none"><div class="in"><span class="conta" id="conta"></span><span class="msg" id="msg"></span><button class="pri" onclick="salvarTudo()">Salvar</button></div></div>
 <script src="/base.js"></script>
 <script>
-const V=Visor;let D=null,cfg=null,sel=new Set(),painelId='padrao',aba='painel',fichaSel=null,sujo=false;
-V.cabecalho('config','definido ao salvar; vale para o próximo painel');
+const V=Visor;let D=null,cfg=null,sel=new Set(),painelId='padrao',tela='inicio',fichaSel=null,sujo=false,busca='';
+V.cabecalho('config','');
 const $=(s)=>document.querySelector(s);
-const aviso=(t,tipo='ok')=>{const m=$('#msg');m.textContent=t;m.className='msg '+tipo;if(tipo==='ok')setTimeout(()=>{if(m.textContent===t)m.textContent=''},4000)};
 const slug=(t)=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
-const todosPaineis=()=>({...D.paineisBase,...(cfg.paineis||{})});
+const aviso=(t,tipo='ok')=>{const m=$('#msg');if(!m)return;m.textContent=t;m.className='msg '+tipo};
+const paineis=()=>({...D.paineisBase,...(cfg.paineis||{})});
+const ader=(a)=>({media:'média'}[a]||a);
 async function carregar(){
   D=await (await fetch('/api/config')).json();
-  cfg=JSON.parse(JSON.stringify(D.config));cfg.paineis=cfg.paineis||{};
-  if(!Array.isArray(cfg.revisores))cfg.revisores=D.revisores.slice();
-  painelId=todosPaineis()[cfg.painelAtivo]?cfg.painelAtivo:'padrao';
-  sel=new Set(todosPaineis()[painelId].personas);desenhar();
+  cfg=JSON.parse(JSON.stringify(D.config));cfg.paineis=cfg.paineis||{};if(!Array.isArray(cfg.revisores))cfg.revisores=D.revisores.slice();
+  painelId=paineis()[cfg.painelAtivo]?cfg.painelAtivo:'padrao';sel=new Set(paineis()[painelId].personas);ir(tela);
 }
+function ir(t){tela=t;sujo=sujo&&t!=='inicio';desenhar()}
 function desenhar(){
-  $('#abas').innerHTML=[['painel','Quem entra no painel'],['modo','Rodadas e modo'],['fichas','Fichas das personas']].map(([k,t])=>`<a class="${k===aba?'on':''}" onclick="aba='${k}';desenhar()">${t}</a>`).join('');
-  $('#conteudo').innerHTML={painel:telaPainel,modo:telaModo,fichas:telaFichas}[aba]();
-  conta();if(aba==='fichas')abrirFicha(fichaSel,true);
+  const f={inicio:telaInicio,quem:telaQuem,modo:telaModo,fichas:telaFichas}[tela];
+  $('#pg').innerHTML=f();
+  $('#barra').style.display=(tela==='quem'||tela==='modo')?'flex':'none';
+  conta();if(tela==='fichas')abrirFicha(fichaSel);
 }
 function conta(){
-  const n=sel.size,r=cfg.revisores.length,t=n+r,el=$('#conta');
-  $('#resumo').textContent=`${n} personas + ${r} revisores = ${t} agentes na rodada 1`;
-  if(el){el.textContent=`${n} personas + ${r} revisores = ${t} agentes na rodada 1 · limite ${cfg.limiteAgentes}`;el.className='conta'+(t>cfg.limiteAgentes?' alerta':'')}
+  const n=sel.size,r=cfg.revisores.length,t=n+r,el=$('#conta');if(!el)return;
+  el.textContent=`${n} personas + ${r} revisores = ${t} agentes`+(tela==='quem'?` (limite ${cfg.limiteAgentes})`:'');el.className='conta'+(t>cfg.limiteAgentes?' alerta':'');
 }
-function telaPainel(){
-  const ps=todosPaineis(),porBloco={};D.fichas.forEach(f=>(porBloco[f.bloco]=porBloco[f.bloco]||[]).push(f));
-  const ord={alta:0,media:1,baixa:2,nenhuma:3};
-  return `<h2>Quem entra no painel</h2><p class="nota">Marque as personas que respondem. O painel padrão tem cerca de 18, para gastar menos agentes. Os revisores vetam e não entram na média.</p>
-  <div class="linha"><label>Painel pronto</label><select onchange="trocarPainel(this.value)">${Object.entries(ps).map(([k,p])=>`<option value="${k}" ${k===painelId?'selected':''}>${V.esc(p.nome)}</option>`).join('')}</select>
-  <label style="margin-left:14px">Nome para salvar</label><input type="text" id="nomePainel" placeholder="ex.: Só quem paga" size="22"><button class="sec" onclick="salvarComoPainel()">Salvar como painel</button>${(cfg.paineis||{})[painelId]?'<button class="perigo" onclick="excluirPainel()">Excluir este painel</button>':''}</div>
-  <div id="conta" class="conta"></div>
-  <div class="grade">${Object.entries(porBloco).map(([b,fs])=>`<div><h3>${V.nomeBloco(b)} · ${fs.length}</h3>${fs.sort((x,y)=>(ord[x.ader]??1)-(ord[y.ader]??1)||x.nome.localeCompare(y.nome)).map(f=>`<label><input type="checkbox" ${sel.has(f.id)?'checked':''} onchange="alternar('${f.id}',this.checked)">${V.esc(f.nome)}<small>aderência ${({media:"média"})[f.ader]||f.ader}</small></label>`).join('')}</div>`).join('')}</div>
-  <div class="grade"><div><h3>Revisores</h3>${D.revisores.map(r=>`<label><input type="checkbox" ${cfg.revisores.includes(r)?'checked':''} onchange="alternarRev('${r}',this.checked)">${V.esc(r.replace(/-/g,' '))}</label>`).join('')}</div></div>`;
+const voltar=()=>`<button class="link voltar" onclick="ir('inicio')">← Voltar ao início</button>`;
+function telaInicio(){
+  const e=D.efetivo,mod=e.modo==='completo'?'completo (3 rodadas)':'rápido (só a rodada 1)',alt=D.fichas.filter(f=>f.origem!=='base').length;
+  return `<h2 class="t">O que você quer ajustar?</h2><p class="sub2">As escolhas valem para o próximo painel que o Claude rodar.</p>
+  <div class="agora"><b>O próximo painel vai rodar</b><span>${V.esc(e.painel)} · ${e.personas.length} personas + ${e.revisores.length} revisores · modo ${mod} · ${V.esc(e.modelo)}</span></div>
+  <div class="tres">
+   <button class="card op" onclick="ir('quem')"><span class="n">1</span><h3>Quem participa</h3><p>Escolha o painel pronto ou marque as personas e os revisores.</p><span class="val">${e.personas.length} personas + ${e.revisores.length} revisores</span></button>
+   <button class="card op" onclick="ir('modo')"><span class="n">2</span><h3>Rápido ou completo</h3><p>Quantas rodadas rodar, o limite de agentes e o modelo.</p><span class="val">${e.modo==='completo'?'Completo':'Rápido'} · limite ${e.limiteAgentes}</span></button>
+   <button class="card op" onclick="ir('fichas')"><span class="n">3</span><h3>Editar uma persona</h3><p>Mude o texto de uma ficha ou crie uma persona nova.</p><span class="val">${D.fichas.length} fichas${alt?` · ${alt} suas`:''}</span></button>
+  </div>`;
 }
-function alternar(id,on){on?sel.add(id):sel.delete(id);sujo=true;conta()}
+function telaQuem(){
+  const ps=paineis(),porBloco={},ord={alta:0,media:1,baixa:2,nenhuma:3};D.fichas.forEach(f=>(porBloco[f.bloco]=porBloco[f.bloco]||[]).push(f));
+  const base=ps[painelId],igual=base&&base.personas.length===sel.size&&base.personas.every(x=>sel.has(x));
+  return voltar()+`<h2 class="t">Quem participa</h2><p class="sub2">Passo 1: escolha um painel pronto. Passo 2 (opcional): ajuste uma a uma. Depois clique em Salvar.</p>
+  <div class="presets">${Object.entries(ps).map(([k,p])=>`<button class="pre ${k===painelId&&igual?'on':''}" onclick="trocarPainel('${k}')"><b>${V.esc(p.nome)}</b><span>${p.personas.length} personas</span></button>`).join('')}</div>
+  ${!igual?`<p class="sub2" style="color:var(--c1);font-weight:600">Você ajustou a escolha: será guardada como "Personalizado" ao salvar.</p>`:''}
+  <details class="aj" ${!igual?'open':''}><summary>Ajustar uma a uma</summary>
+   <div class="cols">${Object.entries(porBloco).map(([b,fs])=>`<div class="grp"><h4>${V.nomeBloco(b)}<span><button class="link" onclick="marcarBloco('${b}',true)">todos</button><button class="link" onclick="marcarBloco('${b}',false)">nenhum</button></span></h4>${fs.sort((x,y)=>(ord[x.ader]??1)-(ord[y.ader]??1)||x.nome.localeCompare(y.nome)).map(f=>`<label><input type="checkbox" ${sel.has(f.id)?'checked':''} onchange="alternar('${f.id}',this.checked)">${V.esc(f.nome)}<small>aderência ${ader(f.ader)}</small></label>`).join('')}</div>`).join('')}</div>
+   <div class="grp"><h4>Revisores <small style="font-weight:400;color:var(--mut)">(vetam; não entram na média)</small></h4>${D.revisores.map(r=>`<label><input type="checkbox" ${cfg.revisores.includes(r)?'checked':''} onchange="alternarRev('${r}',this.checked)">${V.esc(r.replace(/-/g,' '))}</label>`).join('')}</div>
+   <div class="linha"><input type="text" id="nomePainel" placeholder="Nome para guardar este conjunto" size="30"><button onclick="guardarPainel()">Guardar como painel pronto</button>${(cfg.paineis||{})[painelId]?'<button class="perigo" onclick="excluirPainel()">Excluir o painel atual</button>':''}</div>
+  </details>`;
+}
+function alternar(id,on){on?sel.add(id):sel.delete(id);sujo=true;conta();desenharSoQuem()}
+function marcarBloco(b,on){D.fichas.filter(f=>f.bloco===b).forEach(f=>on?sel.add(f.id):sel.delete(f.id));sujo=true;desenhar()}
 function alternarRev(id,on){cfg.revisores=on?[...cfg.revisores,id]:cfg.revisores.filter(x=>x!==id);sujo=true;conta()}
-function trocarPainel(k){painelId=k;sel=new Set(todosPaineis()[k].personas);sujo=true;desenhar()}
-function salvarComoPainel(){
-  const nome=$('#nomePainel').value.trim();if(!nome)return aviso('Escreva um nome para o painel.','erro');
+function desenharSoQuem(){const aberto=document.querySelector('details.aj')?.open;desenhar();const d=document.querySelector('details.aj');if(d&&aberto)d.open=true}
+function trocarPainel(k){painelId=k;sel=new Set(paineis()[k].personas);sujo=true;desenhar()}
+function guardarPainel(){
+  const nome=$('#nomePainel').value.trim();if(!nome)return aviso('Escreva um nome para guardar.','erro');
   const id=slug(nome);if(!id||id==='padrao'||id==='completo')return aviso('Escolha outro nome.','erro');
-  cfg.paineis[id]={nome,personas:[...sel]};painelId=id;desenhar();aviso('Painel "'+nome+'" guardado. Clique em Salvar configuração.');
+  cfg.paineis[id]={nome,personas:[...sel]};painelId=id;sujo=true;desenhar();aviso('Guardado. Clique em Salvar.')
 }
 function excluirPainel(){if(!confirm('Excluir este painel pronto?'))return;delete cfg.paineis[painelId];painelId='padrao';sel=new Set(D.paineisBase.padrao.personas);sujo=true;desenhar()}
 function telaModo(){
   const m=cfg.modo;
-  return `<h2>Rodadas e modo</h2><p class="nota">Define quantas rodadas o Claude roda. No teste das capas, as rodadas 2 e 3 não mudaram nenhum voto e multiplicaram o custo.</p>
-  <div class="modos"><label class="modo ${m==='rapido'?'on':''}"><b><input type="radio" name="modo" ${m==='rapido'?'checked':''} onchange="cfg.modo='rapido';sujo=true;desenhar()">Rápido</b><p>Só a rodada 1: cada persona reage sozinha. Mais barato e quase sempre basta.</p></label>
-  <label class="modo ${m==='completo'?'on':''}"><b><input type="radio" name="modo" ${m==='completo'?'checked':''} onchange="cfg.modo='completo';sujo=true;desenhar()">Completo</b><p>Rodada 1, debate cruzado (2) e réplica de quem discordou (3), depois o mediador. Gasta várias vezes mais.</p></label></div>
-  <div class="linha"><label>Limite de agentes por painel</label><input type="number" min="1" max="100" value="${cfg.limiteAgentes}" style="width:80px" onchange="cfg.limiteAgentes=Math.max(1,Math.min(100,+this.value||20));sujo=true;conta()">
-  <label style="margin-left:18px">Modelo das personas</label><select onchange="cfg.modelo=this.value;sujo=true"><option value="sonnet" ${cfg.modelo==='sonnet'?'selected':''}>Sonnet (padrão)</option><option value="haiku" ${cfg.modelo==='haiku'?'selected':''}>Haiku (mais barato)</option><option value="opus" ${cfg.modelo==='opus'?'selected':''}>Opus (mais caro)</option></select></div>
-  <div id="conta" class="conta"></div>`;
+  return voltar()+`<h2 class="t">Rápido ou completo</h2><p class="sub2">No teste das capas, as rodadas 2 e 3 não mudaram nenhum voto e gastaram várias vezes mais.</p>
+  <div class="modos"><button class="modo ${m==='rapido'?'on':''}" onclick="cfg.modo='rapido';sujo=true;desenhar()"><b>Rápido<em>recomendado</em></b><p>Só a rodada 1: cada persona reage sozinha. Mais barato e quase sempre basta.</p></button>
+  <button class="modo ${m==='completo'?'on':''}" onclick="cfg.modo='completo';sujo=true;desenhar()"><b>Completo</b><p>Rodada 1, debate entre as personas (2) e réplica de quem discordou (3), depois o mediador. Gasta bem mais.</p></button></div>
+  <details class="aj"><summary>Opções avançadas</summary><div class="linha"><label>Limite de agentes por painel</label><input type="number" min="1" max="100" value="${cfg.limiteAgentes}" style="width:90px" onchange="cfg.limiteAgentes=Math.max(1,Math.min(100,+this.value||20));sujo=true;conta()">
+  <label>Modelo das personas</label><select onchange="cfg.modelo=this.value;sujo=true"><option value="sonnet" ${cfg.modelo==='sonnet'?'selected':''}>Sonnet (padrão)</option><option value="haiku" ${cfg.modelo==='haiku'?'selected':''}>Haiku (mais barato)</option><option value="opus" ${cfg.modelo==='opus'?'selected':''}>Opus (mais caro)</option></select></div></details>`;
 }
 function telaFichas(){
-  const porBloco={};D.fichas.forEach(f=>(porBloco[f.bloco]=porBloco[f.bloco]||[]).push(f));
-  return `<h2>Fichas das personas</h2><p class="nota">Edite o texto de uma persona ou crie uma nova. As mudanças ficam na sua pasta (~/.painel-personas), não na da skill: valem para você e sobrevivem a atualizações. "Voltar ao original" desfaz.</p>
-  <div class="fichas"><div class="lista"><div class="linha"><button onclick="novaFicha()">Nova persona</button></div>${Object.entries(porBloco).map(([b,fs])=>`<h3>${V.nomeBloco(b)}</h3>${fs.sort((x,y)=>x.nome.localeCompare(y.nome)).map(f=>`<a class="${f.id===fichaSel?'on':''}" onclick="abrirFicha('${f.id}')"><span>${V.esc(f.nome)}</span>${f.origem!=='base'?`<em>${f.origem}</em>`:''}</a>`).join('')}`).join('')}</div>
-  <div id="editor"><p class="vazio">Escolha uma persona na lista.</p></div></div>`;
+  const porBloco={};D.fichas.filter(f=>!busca||f.nome.toLowerCase().includes(busca)||f.id.includes(busca)).forEach(f=>(porBloco[f.bloco]=porBloco[f.bloco]||[]).push(f));
+  return voltar()+`<h2 class="t">Editar uma persona</h2><p class="sub2">Escolha uma persona na lista, mude o texto e clique em Salvar ficha. Suas mudanças ficam só no seu computador; "Voltar ao original" desfaz.</p>
+  <div class="fichas"><div><div class="nova" id="nova"><button onclick="abrirNova()">+ Nova persona</button></div><div class="card lista"><input type="text" placeholder="Buscar persona" value="${V.esc(busca)}" oninput="busca=this.value.toLowerCase();filtrar()" style="width:100%;margin-bottom:6px"><div id="lst">${listaHtml(porBloco)}</div></div></div>
+  <div class="card" id="editor"><p style="color:var(--mut)">Escolha uma persona na lista ao lado.</p></div></div>`;
 }
-async function abrirFicha(id,silencioso){
-  if(!id){return}
-  fichaSel=id;document.querySelectorAll('.lista a').forEach(a=>a.classList.toggle('on',a.getAttribute('onclick')===`abrirFicha('${id}')`));
-  const f=D.fichas.find(x=>x.id===id);
-  const j=await (await fetch('/api/ficha/'+id)).json();
-  mostrarEditor(id,j.texto,f?f.origem:'nova');
+function listaHtml(porBloco){return Object.entries(porBloco).map(([b,fs])=>`<h4>${V.nomeBloco(b)}</h4>${fs.sort((x,y)=>x.nome.localeCompare(y.nome)).map(f=>`<a class="${f.id===fichaSel?'on':''}" onclick="abrirFicha('${f.id}')"><span>${V.esc(f.nome)}</span>${f.origem!=='base'?`<em>${f.origem==='nova'?'NOVA':'EDITADA'}</em>`:''}</a>`).join('')}`).join('')||'<p style="color:var(--mut);padding:8px">Nenhuma persona encontrada.</p>'}
+function filtrar(){const p={};D.fichas.filter(f=>!busca||f.nome.toLowerCase().includes(busca)||f.id.includes(busca)).forEach(f=>(p[f.bloco]=p[f.bloco]||[]).push(f));$('#lst').innerHTML=listaHtml(p)}
+async function abrirFicha(id){
+  if(!id||!D.fichas.some(f=>f.id===id))return;fichaSel=id;
+  document.querySelectorAll('.lista a').forEach(a=>a.classList.toggle('on',a.getAttribute('onclick')===`abrirFicha('${id}')`));
+  const j=await (await fetch('/api/ficha/'+id)).json();mostrarEditor(id,j.texto,j.origem);
 }
 function mostrarEditor(id,texto,origem){
-  $('#editor').innerHTML=`<div class="linha"><b style="font-size:18px">${V.esc(id)}</b><span class="rotulo">${origem==='base'?'original da skill':origem}</span></div><textarea id="ta" spellcheck="false">${V.esc(texto)}</textarea>
-  <div class="linha" style="margin-top:12px"><button onclick="salvarFicha('${id}')">Salvar ficha</button>${origem==='alterada'?`<button class="sec" onclick="reverter('${id}','Voltar ao original? Suas mudanças nesta ficha serão perdidas.')">Voltar ao original</button>`:''}${origem==='nova'?`<button class="perigo" onclick="reverter('${id}','Excluir esta persona nova?')">Excluir persona</button>`:''}<span class="msg" id="msgf"></span></div>`;
+  const f=D.fichas.find(x=>x.id===id);
+  $('#editor').innerHTML=`<div class="linha" style="margin-top:0"><h3 style="font-size:22px">${V.esc(f?f.nome||id:id)}</h3><span class="rotulo">${origem==='base'?'original':origem==='nova'?'nova':'editada por você'}</span></div><textarea id="ta" spellcheck="false">${V.esc(texto)}</textarea>
+  <div class="linha"><button class="pri" onclick="salvarFicha('${id}')">Salvar ficha</button>${origem==='alterada'?`<button onclick="reverter('${id}','Voltar ao original? Suas mudanças nesta ficha serão perdidas.')">Voltar ao original</button>`:''}${origem==='nova'?`<button class="perigo" onclick="reverter('${id}','Excluir esta persona nova?')">Excluir persona</button>`:''}<span class="msg" id="msgf"></span></div>`;
+}
+function abrirNova(){
+  $('#nova').innerHTML=`<div class="linha" style="margin:0 0 8px"><input type="text" id="nid" placeholder="código, ex.: dono-padaria-52" style="width:100%"></div><div class="linha" style="margin:0"><select id="nbl">${D.blocos.map(b=>`<option value="${b}">${V.nomeBloco(b)}</option>`).join('')}</select><button class="pri" onclick="criarNova()">Criar</button><button class="link" onclick="desenhar()">cancelar</button></div>`;
+}
+function criarNova(){
+  const id=slug($('#nid').value),bloco=$('#nbl').value;if(id.length<2||D.fichas.some(f=>f.id===id))return alert('Código inválido ou já existe.');
+  const t=`---\nid: ${id}\nnome: \nidade: \ncidade_uf: \nbloco: ${bloco}\naderencia_lm: media\nchance_base_de_parar: \nversao: 1\n---\n\n### Quem é\n\n### Trabalho e dinheiro\n\n### Momento de vida agora\n\n### Instagram na vida real\n\n### O que sabe de imposto, contador e L&M\n\n### Como fala\n\n### O que faz parar\n\n### O que faz rolar embora\n\n### Como decide sobre uma capa\n\n### Limites do arquétipo\n`;
+  fichaSel=id;$('#editor').innerHTML='';mostrarEditor(id,t,'nova');
 }
 async function salvarFicha(id){
-  try{D=await V.enviar('PUT','/api/ficha/'+id,{texto:$('#ta').value});$('#msgf').textContent='Ficha salva.';$('#msgf').className='msg ok';
-    const c=cfg;D.config=c;desenhar();}catch(e){$('#msgf').textContent=e.message;$('#msgf').className='msg erro'}
+  const m=$('#msgf');
+  try{D=await V.enviar('PUT','/api/ficha/'+id,{texto:$('#ta').value});const ta=$('#ta').value;fichaSel=id;desenhar();await abrirFicha(id);$('#msgf').textContent='Ficha salva.';$('#msgf').className='msg ok'}catch(e){m.textContent=e.message;m.className='msg erro'}
 }
 async function reverter(id,pergunta){
   if(!confirm(pergunta))return;
-  try{D=await V.enviar('DELETE','/api/ficha/'+id);if(!D.fichas.some(f=>f.id===id))fichaSel=null;sel.delete(id);desenhar();aviso('Pronto.')}catch(e){aviso(e.message,'erro')}
-}
-function novaFicha(){
-  const id=prompt('Código da nova persona (minúsculas, números e hífen, ex.: dono-padaria-52):');if(!id)return;
-  const bloco=prompt('Bloco ('+Object.keys(V.blocos).join(', ')+'):',D.blocos[0]);if(!bloco||!D.blocos.includes(bloco))return aviso('Bloco inexistente.','erro');
-  const t=`---\nid: ${id}\nnome: \nidade: \ncidade_uf: \nbloco: ${bloco}\naderencia_lm: media\nchance_base_de_parar: \nversao: 1\n---\n\n### Quem é\n\n### Trabalho e dinheiro\n\n### Momento de vida agora\n\n### Instagram na vida real\n\n### O que sabe de imposto, contador e L&M\n\n### Como fala\n\n### O que faz parar\n\n### O que faz rolar embora\n\n### Como decide sobre uma capa\n\n### Limites do arquétipo\n`;
-  fichaSel=id;aba='fichas';desenhar();mostrarEditor(id,t,'nova');
+  try{D=await V.enviar('DELETE','/api/ficha/'+id);if(!D.fichas.some(f=>f.id===id))fichaSel=null;sel.delete(id);desenhar()}catch(e){alert(e.message)}
 }
 async function salvarTudo(){
   try{
     cfg.painelAtivo=painelId;if(cfg.paineis[painelId])cfg.paineis[painelId].personas=[...sel];
-    else if(painelId!=='padrao'&&painelId!=='completo'){}
-    // painel pronto alterado sem nome: vira "personalizado"
     const base=D.paineisBase[painelId];
     if(base&&(base.personas.length!==sel.size||base.personas.some(x=>!sel.has(x)))){cfg.paineis.personalizado={nome:'Personalizado',personas:[...sel]};cfg.painelAtivo='personalizado';painelId='personalizado'}
     D=await V.enviar('PUT','/api/config',cfg);cfg=JSON.parse(JSON.stringify(D.config));cfg.paineis=cfg.paineis||{};if(!Array.isArray(cfg.revisores))cfg.revisores=D.revisores.slice();
-    sujo=false;desenhar();aviso('Configuração salva. Vale para o próximo painel que o Claude rodar.');
+    sujo=false;desenhar();aviso('Salvo. Vale para o próximo painel.');
   }catch(e){aviso(e.message,'erro')}
 }
 window.addEventListener('beforeunload',e=>{if(sujo){e.preventDefault();e.returnValue=''}});

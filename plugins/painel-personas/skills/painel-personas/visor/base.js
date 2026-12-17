@@ -1,6 +1,6 @@
 // Utilitários comuns das telas do visor.
 window.Visor = {
-  cores: ['#23477f', '#b04a30', '#3a6a4b', '#8a6a1f', '#6a3f7a'], // azul-tinta, lápis vermelho, verde, ocre, roxo
+  cores: ['#2457d6', '#d9480f', '#146c43', '#a16207', '#7c3aed'], // azul, laranja, verde, ocre, roxo
   blocos: { empresarios: 'Empresários', 'autonomos-e-mei': 'Autônomos e MEI', jovens: 'Jovens', 'publico-geral': 'Público geral', profissionais: 'Profissionais' },
   nomeBloco(b) { return this.blocos[b] || b; },
   esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); },
