@@ -1,6 +1,6 @@
 {
   "name": "painel-personas",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Painel de personas fictícias que reagem sozinhas, debatem em 3 rodadas e chegam a um consenso com mediador e vetos de revisores. Domínio padrão: marketing e design (36 personas e 2 revisores); a IA escolhe quem entra ou você escolhe, com tela local de acompanhamento e configuração.",
   "author": { "name": "João Antonio" },
   "keywords": ["personas", "focus-group", "marketing", "consenso"]
