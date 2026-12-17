@@ -1,0 +1,5 @@
+{
+  "padrao": { "nome": "Essencial (~18)", "cota": { "jovens": 3, "adultos": 4, "maduros-e-acessibilidade": 3, "compradores-negocios": 3, "especialistas": 5 } },
+  "medio": { "nome": "Equilibrado (~27)", "cota": { "jovens": 4, "adultos": 6, "maduros-e-acessibilidade": 4, "compradores-negocios": 5, "especialistas": 8 } },
+  "completo": { "nome": "Completo (todas, 36)", "todas": true }
+}

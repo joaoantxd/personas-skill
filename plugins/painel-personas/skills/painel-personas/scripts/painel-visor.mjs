@@ -10,7 +10,7 @@ import { join, dirname, resolve, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync, spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { fichas as lerFichas, blocos, revisores as lerRevisores, lerConfig, salvarConfig, sanear, paineisBase, efetivo, salvarFicha, removerFicha } from './lib-painel.mjs';
+import { fichas as lerFichas, blocos, revisores as lerRevisores, lerConfig, salvarConfig, sanear, paineisBase, efetivo, salvarFicha, removerFicha, resolverDominio, nomesBlocos } from './lib-painel.mjs';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const RAIZ = join(AQUI, '..');
@@ -18,7 +18,7 @@ const args = process.argv.slice(2);
 const val = (f, d) => (args.includes(f) ? args[args.indexOf(f) + 1] : d);
 const flagsComValor = ['--dominio', '--porta'];
 const pasta = args.find((a, i) => !a.startsWith('--') && !flagsComValor.includes(args[i - 1]));
-const dom = val('--dominio');
+const dom = resolverDominio(val('--dominio'));
 if (!dom || !existsSync(dom) || (pasta && !existsSync(pasta))) {
   console.error('uso: painel-visor.mjs [<pasta-de-trabalho>] --dominio <pasta-do-dominio> [--porta 4173] [--sem-abrir] [--reproduzir]');
   process.exit(1);
@@ -30,7 +30,12 @@ const REPRODUZIR = args.includes('--reproduzir');
 let cacheF = null, cacheE = null, cacheT = 0;
 const fresco = () => { if (!cacheF || Date.now() - cacheT >= 5000) { cacheT = Date.now(); cacheF = lerFichas(dom); cacheE = efetivo(dom).personas.map((p) => p.id); } };
 const fichas = () => (fresco(), cacheF);
-const esperados = () => (fresco(), cacheE);
+// Se o Claude escolheu as personas (modo automático) e gravou selecao.json na pasta de trabalho, o total esperado é essa lista.
+const esperados = () => {
+  fresco();
+  try { const s = JSON.parse(readFileSync(join(pasta, 'selecao.json'), 'utf8')); if (Array.isArray(s.personas)) return s.personas.filter((x) => typeof x === 'string'); } catch { /* sem seleção gravada */ }
+  return cacheE;
+};
 const solta = () => { cacheF = null; cacheStats.clear(); };
 
 const primeiraExistente = (...nomes) => nomes.map((n) => join(pasta, n)).find((p) => existsSync(p));
@@ -72,7 +77,7 @@ function stats(n, resps) {
 const t0 = Date.now();
 let decidiu = false;
 function estado() {
-  const out = { titulo: pasta ? basename(resolve(pasta)) : 'configuração', total: 0, reproduzindo: REPRODUZIR, semPasta: !pasta, rodadas: [] };
+  const out = { nomesBlocos: nomesBlocos(dom), titulo: pasta ? basename(resolve(pasta)) : 'configuração', total: 0, reproduzindo: REPRODUZIR, semPasta: !pasta, rodadas: [] };
   const rodadas = [1, 2, 3].map((n) => ({ n, itens: pasta ? listar(primeiraExistente(`rodada${n}`, `r${n}`)) : [] }));
   const revs = pasta ? listar(primeiraExistente('revisores', 'rev')) : [];
   const medPath = pasta && primeiraExistente('mediador.md', 'mediador-saida.md');
@@ -105,7 +110,7 @@ function estadoConfig() {
   return {
     dominio: basename(dom), blocos: blocos(dom), fichas: Object.values(fs).map(({ id, nome, bloco, ader, origem }) => ({ id, nome, bloco, ader, origem })),
     revisores: lerRevisores(dom).map((r) => r.id), config: sanear(cfg), configSalva: Object.keys(cfg).length > 0,
-    paineisBase: paineisBase(fs), efetivo: efetivo(dom),
+    nomesBlocos: nomesBlocos(dom), paineisBase: paineisBase(fs, dom), efetivo: efetivo(dom),
   };
 }
 

@@ -11,7 +11,7 @@ Formate cada item como título em negrito numa linha própria, `**N. Título**`,
 2. **Dissensos por grupo**: quais blocos discordam da maioria, por quê (uma frase por bloco) e se o grupo é público real do domínio (aderência alta/média) ou só serve para ver alcance.
 3. **O que o debate mudou**: quem trocou de voto, por qual argumento, e a diferença nos números entre rodada 1 e final. Se quase nada mudou, diga isso.
 4. **Vetos e alertas dos revisores**: transcreva o veredito de cada revisor. Revisor que veta (`não publicar`) bloqueia a decisão até o ajuste; revisor não entra na média.
-5. **Decisão recomendada**: a variante, com ajustes concretos (texto, cor, número) que apareceram em 2+ personas, e uma alternativa para o grupo que discordou, se existir.
+5. **Decisão recomendada**: a variante (ou, com 3 ou mais variantes, uma **versão combinada** das partes mais citadas pelas personas, dizendo de qual variante vem cada parte), com ajustes concretos (texto, cor, número) que apareceram em 2+ personas, e uma alternativa para o grupo que discordou, se existir.
 6. **O que o responsável precisa conferir** e **o limite**: hipótese do modelo, mesmo modelo para todos, validar com dado real; diga qual métrica real confirma (Insights, taxa de clique, orçamentos pedidos).
 
 ## Regras

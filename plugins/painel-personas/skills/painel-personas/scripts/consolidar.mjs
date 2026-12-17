@@ -4,12 +4,12 @@
 // shortcut: lê bloco e aderência do frontmatter com regex, não YAML completo; trocar por parser se a ficha ganhar listas.
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { fichas } from './lib-painel.mjs';
+import { fichas, resolverDominio } from './lib-painel.mjs';
 
 const args = process.argv.slice(2);
 const valores = ['--dominio', '--anonimizar'].filter((f) => args.includes(f)).map((f) => args[args.indexOf(f) + 1]);
 const arquivo = args.find((a) => !a.startsWith('--') && !valores.includes(a));
-const dom = args[args.indexOf('--dominio') + 1];
+const dom = resolverDominio(args[args.indexOf('--dominio') + 1]); // aceita o nome do domínio ou a pasta
 if (!arquivo || !args.includes('--dominio') || !dom) { console.error('uso: consolidar.mjs <linhas.txt> --dominio <pasta>'); process.exit(1); }
 
 const meta = fichas(dom); // inclui as fichas alteradas e novas do usuário

@@ -1,7 +1,7 @@
 // Utilitários comuns das telas do visor.
 window.Visor = {
   cores: ['#2457d6', '#d9480f', '#146c43', '#a16207', '#7c3aed'], // azul, laranja, verde, ocre, roxo
-  blocos: { empresarios: 'Empresários', 'autonomos-e-mei': 'Autônomos e MEI', jovens: 'Jovens', 'publico-geral': 'Público geral', profissionais: 'Profissionais' },
+  blocos: {}, // pasta do bloco -> nome; vem do _blocos.json do domínio (api/estado e api/config)
   nomeBloco(b) { return this.blocos[b] || b; },
   esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); },
   num(n) { return n == null ? '–' : String(n).replace('.', ','); },
@@ -30,7 +30,7 @@ window.Visor = {
   },
   iniciar(render, ms = 1500) {
     const volta = async () => {
-      try { render(await (await fetch('/api/estado')).json()); } catch { document.title = 'Visor parado'; }
+      try { { const e = await (await fetch('/api/estado')).json(); Object.assign(this.blocos, e.nomesBlocos || {}); render(e); } } catch { document.title = 'Visor parado'; }
     };
     volta(); setInterval(volta, ms);
   },

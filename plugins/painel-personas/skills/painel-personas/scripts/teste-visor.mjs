@@ -10,7 +10,7 @@ import { spawn } from 'node:child_process';
 import { efetivo } from './lib-painel.mjs';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
-const dom = join(AQUI, '..', 'dominios', 'contabilidade');
+const dom = join(AQUI, '..', 'dominios', 'marketing-design');
 const casa = mkdtempSync(join(tmpdir(), 'painel-teste-'));
 process.env.PAINEL_PERSONAS_HOME = join(casa, 'casa'); // a configuração real do usuário não entra no teste
 const ids = efetivo(dom).personas.map((p) => p.id);

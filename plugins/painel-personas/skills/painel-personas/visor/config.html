@@ -52,7 +52,7 @@ const aviso=(t,tipo='ok')=>{const m=$('#msg');if(!m)return;m.textContent=t;m.cla
 const paineis=()=>({...D.paineisBase,...(cfg.paineis||{})});
 const ader=(a)=>({media:'média'}[a]||a);
 async function carregar(){
-  D=await (await fetch('/api/config')).json();
+  D=await (await fetch('/api/config')).json();Object.assign(V.blocos,D.nomesBlocos||{});
   cfg=JSON.parse(JSON.stringify(D.config));cfg.paineis=cfg.paineis||{};if(!Array.isArray(cfg.revisores))cfg.revisores=D.revisores.slice();
   painelId=paineis()[cfg.painelAtivo]?cfg.painelAtivo:'padrao';sel=new Set(paineis()[painelId].personas);ir(tela);
 }
@@ -68,23 +68,27 @@ function desenhar(){
 }
 function conta(){
   const n=sel.size,r=cfg.revisores.length,t=n+r,el=$('#conta');if(!el)return;
-  el.textContent=`${n} personas + ${r} revisores = ${t} agentes`+(tela==='quem'?` (limite ${cfg.limiteAgentes})`:'');el.className='conta'+(t>cfg.limiteAgentes?' alerta':'');
+  el.textContent=(cfg.selecao||'auto')==='manual'?`${n} personas + ${r} revisores = ${t} agentes`:`A IA escolhe até ${Math.max(1,cfg.limiteAgentes-r)} personas + ${r} revisores`+(tela==='quem'?` (limite ${cfg.limiteAgentes})`:'');el.className='conta'+(t>cfg.limiteAgentes?' alerta':'');
 }
 const voltar=()=>`<button class="link voltar" onclick="ir('inicio')">← Voltar ao início</button>`;
 function telaInicio(){
   const e=D.efetivo,mod=e.modo==='completo'?'completo (3 rodadas)':'rápido (só a rodada 1)',alt=D.fichas.filter(f=>f.origem!=='base').length;
   return `<h2 class="t">O que você quer ajustar?</h2><p class="sub2">As escolhas valem para o próximo painel que o Claude rodar.</p>
-  <div class="agora"><b>O próximo painel vai rodar</b><span>${V.esc(e.painel)} · ${e.personas.length} personas + ${e.revisores.length} revisores · modo ${mod} · ${V.esc(e.modelo)}</span></div>
+  <div class="agora"><b>O próximo painel vai rodar</b><span>${e.selecao==='manual'?`${V.esc(e.painel)} · ${e.personas.length} personas + ${e.revisores.length} revisores`:`a IA escolhe até ${e.limitePersonas} personas + ${e.revisores.length} revisores`} · modo ${mod} · ${V.esc(e.modelo)}</span></div>
   <div class="tres">
-   <button class="card op" onclick="ir('quem')"><span class="n">1</span><h3>Quem participa</h3><p>Escolha o painel pronto ou marque as personas e os revisores.</p><span class="val">${e.personas.length} personas + ${e.revisores.length} revisores</span></button>
+   <button class="card op" onclick="ir('quem')"><span class="n">1</span><h3>Quem participa</h3><p>Escolha o painel pronto ou marque as personas e os revisores.</p><span class="val">${e.selecao==='manual'?`${e.personas.length} personas + ${e.revisores.length} revisores`:`A IA escolhe · até ${e.limitePersonas} personas + ${e.revisores.length} revisores`}</span></button>
    <button class="card op" onclick="ir('modo')"><span class="n">2</span><h3>Rápido ou completo</h3><p>Quantas rodadas rodar, o limite de agentes e o modelo.</p><span class="val">${e.modo==='completo'?'Completo':'Rápido'} · limite ${e.limiteAgentes}</span></button>
    <button class="card op" onclick="ir('fichas')"><span class="n">3</span><h3>Editar uma persona</h3><p>Mude o texto de uma ficha ou crie uma persona nova.</p><span class="val">${D.fichas.length} fichas${alt?` · ${alt} suas`:''}</span></button>
   </div>`;
 }
+function escolhaSel(){const a=(cfg.selecao||'auto')!=='manual';return `<div class="presets"><button class="pre ${a?'on':''}" onclick="trocarSelecao('auto')"><b>A IA escolhe (recomendado)</b><span>pela decisão que você trouxer</span></button><button class="pre ${a?'':'on'}" onclick="trocarSelecao('manual')"><b>Eu escolho</b><span>uma lista fixa, marcada por mim</span></button></div>`}
+function trocarSelecao(k){cfg.selecao=k;sujo=true;desenhar()}
+function revisoresHtml(){return `<div class="grp"><h4>Revisores <small style="font-weight:400;color:var(--mut)">(vetam; não entram na média)</small></h4>${D.revisores.map(r=>`<label><input type="checkbox" ${cfg.revisores.includes(r)?'checked':''} onchange="alternarRev('${r}',this.checked)">${V.esc(r.replace(/-/g,' '))}</label>`).join('')}</div>`}
 function telaQuem(){
+  if((cfg.selecao||'auto')!=='manual')return voltar()+`<h2 class="t">Quem participa</h2>${escolhaSel()}<p class="sub2">A IA lê a decisão, consulta as ${D.fichas.length} fichas e escolhe sozinha quais públicos e especialistas entram (até ${Math.max(1,cfg.limiteAgentes-cfg.revisores.length)} personas + ${cfg.revisores.length} revisores). Ela diz quem escolheu antes de rodar. Para travar uma lista, escolha "Eu escolho".</p>${revisoresHtml()}`;
   const ps=paineis(),porBloco={},ord={alta:0,media:1,baixa:2,nenhuma:3};D.fichas.forEach(f=>(porBloco[f.bloco]=porBloco[f.bloco]||[]).push(f));
   const base=ps[painelId],igual=base&&base.personas.length===sel.size&&base.personas.every(x=>sel.has(x));
-  return voltar()+`<h2 class="t">Quem participa</h2><p class="sub2">Passo 1: escolha um painel pronto. Passo 2 (opcional): ajuste uma a uma. Depois clique em Salvar.</p>
+  return voltar()+`<h2 class="t">Quem participa</h2>${escolhaSel()}<p class="sub2">Passo 1: escolha um painel pronto. Passo 2 (opcional): ajuste uma a uma. Depois clique em Salvar.</p>
   <div class="presets">${Object.entries(ps).map(([k,p])=>`<button class="pre ${k===painelId&&igual?'on':''}" onclick="trocarPainel('${k}')"><b>${V.esc(p.nome)}</b><span>${p.personas.length} personas</span></button>`).join('')}</div>
   ${!igual?`<p class="sub2" style="color:var(--c1);font-weight:600">Você ajustou a escolha: será guardada como "Personalizado" ao salvar.</p>`:''}
   <details class="aj" ${!igual?'open':''}><summary>Ajustar uma a uma</summary>
@@ -135,7 +139,7 @@ function abrirNova(){
 }
 function criarNova(){
   const id=slug($('#nid').value),bloco=$('#nbl').value;if(id.length<2||D.fichas.some(f=>f.id===id))return alert('Código inválido ou já existe.');
-  const t=`---\nid: ${id}\nnome: \nidade: \ncidade_uf: \nbloco: ${bloco}\naderencia_lm: media\nchance_base_de_parar: \nversao: 1\n---\n\n### Quem é\n\n### Trabalho e dinheiro\n\n### Momento de vida agora\n\n### Instagram na vida real\n\n### O que sabe de imposto, contador e L&M\n\n### Como fala\n\n### O que faz parar\n\n### O que faz rolar embora\n\n### Como decide sobre uma capa\n\n### Limites do arquétipo\n`;
+  const t=`---\nid: ${id}\nnome: \nidade: \ncidade_uf: \nbloco: ${bloco}\naderencia: media\nchance_base_de_parar: \nresumo: \nversao: 1\n---\n\n### Quem é\n\n### Trabalho e dinheiro\n\n### Momento de vida agora\n\n### Como consome mídia e avalia o que vê\n\n### O que sabe do assunto\n\n### Como fala\n\n### O que faz parar e agir\n\n### O que faz rolar embora\n\n### Como decide diante de uma peça\n\n### Limites do arquétipo\n`;
   fichaSel=id;$('#editor').innerHTML='';mostrarEditor(id,t,'nova');
 }
 async function salvarFicha(id){
