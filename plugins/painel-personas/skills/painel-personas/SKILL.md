@@ -15,6 +15,9 @@ Pasta desta skill (chamada `RAIZ` abaixo): a "Base directory" informada ao carre
 3. **Painel**: escolha pelo `_painel.md` conforme o tipo de decisão. Padrão = painel de ~18 personas + 2 revisores (≈20 agentes) só na rodada 1 (modo rápido). As 36 fichas e as rodadas 2 e 3 só quando o usuário pedir. Revisores entram sempre que a tabela do domínio mandar.
 4. Leia `RAIZ/_rubrica.md` (regras e formatos) e `RAIZ/_mediador.md`. Não leia as 36 fichas: cada agente lê só a sua.
 
+## Visor (antes da rodada 1)
+- Logo depois de criar a pasta de trabalho e antes de disparar os agentes, rode em segundo plano `node RAIZ/scripts/painel-visor.mjs <pasta-de-trabalho> --dominio RAIZ/dominios/<dominio>`: abre no navegador uma tela local (127.0.0.1) que mostra as personas respondendo, as médias, os revisores e o mediador. Só lê a pasta, não gasta tokens e se desliga sozinho após 5 min sem acesso. Se a porta 4173 estiver ocupada, use `--porta`. Para rever um painel gravado, use `--reproduzir`.
+
 ## Rodada 1: reação isolada (obrigatória; é o "modo rápido")
 - Um agente por persona (ferramenta Agent, `model: sonnet`, todos em paralelo, uma única mensagem).
 - Prompt de cada agente: caminho da ficha, a rubrica (regras e formato de resposta), o contexto, as variantes, **ordem embaralhada por agente** (alterne a ordem; em decisão importante, use duas ordens e confira se o resultado muda), e a instrução de **ler a ficha e, se for imagem, ler o arquivo com Read**. Não diga qual variante o João prefere nem quais são as outras personas.
@@ -35,6 +38,7 @@ Pasta desta skill (chamada `RAIZ` abaixo): a "Base directory" informada ao carre
 ## Rodada final: mediador
 - Agente separado (`model: sonnet`; `opus` só se a decisão for cara), que **nunca vota**, seguindo `RAIZ/_mediador.md`. Recebe as tabelas de cada rodada, as mudanças de voto com os motivos, os vetos dos revisores e o contexto.
 - Entrega: consenso, dissensos por grupo (blocos), vetos dos revisores, decisão recomendada com ajustes concretos, o que o dono precisa conferir e o limite.
+- **O painel só termina com uma decisão**: se o mediador não trouxe o item "Decisão recomendada", peça de novo antes de encerrar. O visor mostra essa decisão em destaque no fim (ou avisa "Sem decisão").
 - O orquestrador repassa o resultado ao usuário em português, curto, com a tabela e o que mudou entre as rodadas.
 
 ## Regras de custo
