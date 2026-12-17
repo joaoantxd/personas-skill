@@ -37,7 +37,7 @@ details.r{margin-top:12px;color:var(--mut)}details.r summary{cursor:pointer;font
 </div>
 <script src="/base.js"></script>
 <script>
-const V=Visor;let aba=null,vistos=new Set(),seguir=true,ultimo=null;
+const V=Visor;let aba=null,vistos=new Set(),seguir=true,ultimo=null,jaVi=false;
 V.cabecalho('acompanhar','');
 const feed=()=>document.getElementById('feed');
 window.addEventListener('scroll',()=>{seguir=document.documentElement.scrollHeight-window.scrollY-window.innerHeight<200});
@@ -85,7 +85,9 @@ function render(e){
     const d=document.createElement('section');d.id='dec';d.className='decisao'+(dec?'':' sem');
     d.innerHTML=dec?`<span class="rotulo">Decisão do painel</span>${V.md(dec.replace(/^\*\*\d+\.\s*Decis[^*]*\*\*\s*/i,''))}`:'<span class="rotulo">Sem decisão</span>O mediador não apontou uma decisão. O painel não está concluído: peça ao mediador a decisão recomendada.';
     f.appendChild(d)}
-  if(seguir)window.scrollTo(0,document.documentElement.scrollHeight);
+  // só acompanha as novidades depois da primeira carga: ao abrir um painel já pronto, a página fica no topo (tabelas)
+  if(seguir&&jaVi&&!e.fim)window.scrollTo(0,document.documentElement.scrollHeight);
+  jaVi=true;
 }
 V.iniciar(render,1200);
 </script></body></html>
