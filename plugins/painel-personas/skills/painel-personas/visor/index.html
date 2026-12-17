@@ -3,7 +3,10 @@
 <title>Painel de personas · Acompanhar</title>
 <link rel="stylesheet" href="/base.css">
 <style>
-.pg{max-width:1040px;margin:0 auto;padding:26px 28px 90px}
+.pg{max-width:1400px;margin:0 auto;padding:26px 28px 90px;display:grid;grid-template-columns:minmax(0,1fr) 470px;gap:26px;align-items:start}
+.lado{position:sticky;top:80px;max-height:calc(100vh - 104px);overflow:auto;padding:18px}
+.lado .tab{font-size:14px}.lado .tab td,.lado .tab th{padding-left:8px}.lado .rotulo{font-size:12px}
+@media(max-width:1100px){.pg{grid-template-columns:1fr}.lado{position:static;max-height:none;order:-1}}
 .resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:18px}
 .num{padding:18px 22px}.num .v{font-size:44px;font-weight:700;line-height:1.1;margin-top:4px}.num .s{color:var(--mut);font-size:15px}
 .num.lid{border:2px solid currentColor}
@@ -28,13 +31,13 @@ details.r{margin-top:12px;color:var(--mut)}details.r summary{cursor:pointer;font
 .vazio{padding:56px 20px;text-align:center;color:var(--mut);font-size:18px}.vazio a{font-weight:600}
 </style></head><body>
 <div id="topo"></div>
-<div class="pg">
+<div class="pg"><div class="col">
   <div class="aviso" id="aviso">Decisão pronta. <a href="#dec">Ir para a decisão ↓</a></div>
   <div class="resumo" id="resumo"></div>
   <div class="linha2"><span class="rotulo">Rodada</span><span class="rod" id="rod"></span><span id="nrod" style="color:var(--mut);font-size:15px"></span><span class="dir"><button onclick="encerrar()">Encerrar o visor</button></span></div>
-  <div class="card" id="comp" style="margin-bottom:18px;display:none"></div>
   <div id="feed"></div>
 </div>
+<aside class="card lado" id="comp" style="display:none"></aside></div>
 <script src="/base.js"></script>
 <script>
 const V=Visor;let aba=null,vistos=new Set(),seguir=true,ultimo=null,jaVi=false;
@@ -53,9 +56,10 @@ function comparar(e,vars){
   const media=(v)=>V.num(Math.round(rs.reduce((a,r)=>a+r.stats.geral[v],0)/rs.length*10)/10);
   let h=`<span class="rotulo">Rodadas lado a lado · nota média</span><table class="tab" style="margin-top:10px"><tr><th></th>${th}<th>Escolhas em 1º</th></tr>`;
   h+=rs.map(r=>`<tr><td>${nome(r)}</td>${vars.map(v=>`<td>${V.num(r.stats.geral[v])}</td>`).join('')}<td>${pri(r.stats)}</td></tr>`).join('');
-  if(rs.length>1)h+=`<tr><td>Média das ${rs.length} rodadas</td>${vars.map(v=>`<td>${media(v)}</td>`).join('')}<td class="peq">média simples das linhas acima${rs.some(r=>r.n===3)?'; a rodada 3 é parcial e puxa a média, por isso o Final é a leitura certa':''}</td></tr>`;
+  if(rs.length>1)h+=`<tr><td>Média das ${rs.length} rodadas</td>${vars.map(v=>`<td>${media(v)}</td>`).join('')}<td>–</td></tr>`;
   if(fin)h+=`<tr class="fin"><td>Final <span class="peq">último voto de cada persona</span></td>${vars.map(v=>`<td>${V.num(fin.geral[v])}</td>`).join('')}<td>${pri(fin)}</td></tr>`;
   h+='</table>';
+  if(rs.length>1)h+=`<p class="peq" style="margin:8px 0 0">A média das rodadas é simples${rs.some(r=>r.n===3)?'; a rodada 3 é parcial e puxa a média, por isso o Final é a leitura certa':''}.</p>`;
   if(fin){
     h+=`<span class="rotulo" style="display:block;margin-top:22px">Por grupo · nota média</span><table class="tab" style="margin-top:10px"><tr><th rowspan="2"></th>${vars.map(v=>`<th colspan="${rs.length+1}" style="color:${V.cor(v,vars)};text-align:center;border-bottom:1px solid var(--bd)">Capa ${v}</th>`).join('')}</tr><tr>${vars.map(()=>rs.map(r=>`<th>R${r.n}</th>`).join('')+'<th>Final</th>').join('')}</tr>`;
     h+=Object.entries(fin.porBloco).map(([b,o])=>`<tr><td>${V.nomeBloco(b)} <span class="peq">(${o.n})</span></td>${vars.map(v=>rs.map(r=>`<td>${r.stats.porBloco[b]?V.num(r.stats.porBloco[b][v]):'–'}</td>`).join('')+`<td class="fin">${V.num(o[v])}</td>`).join('')}</tr>`).join('')+'</table>';
