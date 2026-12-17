@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// Visor local do painel: lê a pasta de trabalho e mostra o andamento no navegador. Só leitura, só em 127.0.0.1, sem IA e sem custo de tokens.
-// Uso: node painel-visor.mjs <pasta-de-trabalho> --dominio <pasta-do-dominio> [--porta 4173] [--sem-abrir] [--reproduzir]
-// --reproduzir: libera as respostas já gravadas uma a uma (na ordem em que chegaram), para rever um painel antigo ou demonstrar a tela.
+// Visor e configuração do painel, em localhost: acompanha as personas respondendo e deixa escolher personas, rodadas, modo e editar fichas.
+// Só em 127.0.0.1, sem IA e sem custo de tokens. Fica no ar até o painel decidir (e 10 min depois, sem acessos); sem decisão, desliga após 6 h parado.
+// Uso: node painel-visor.mjs [<pasta-de-trabalho>] --dominio <pasta-do-dominio> [--porta 4173] [--sem-abrir] [--reproduzir]
+// Sem pasta de trabalho = só a tela de configuração. --reproduzir libera as respostas gravadas uma a uma (para rever um painel antigo).
 // shortcut: consulta a pasta a cada poucos segundos (sem conexão aberta); trocar por SSE se precisar de atualização instantânea.
 import http from 'node:http';
 import { readFileSync, readdirSync, statSync, existsSync, writeFileSync, unlinkSync } from 'node:fs';
@@ -9,33 +10,25 @@ import { join, dirname, resolve, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync, spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
+import { fichas as lerFichas, blocos, revisores as lerRevisores, lerConfig, salvarConfig, sanear, paineisBase, efetivo, salvarFicha, removerFicha } from './lib-painel.mjs';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
+const RAIZ = join(AQUI, '..');
 const args = process.argv.slice(2);
 const val = (f, d) => (args.includes(f) ? args[args.indexOf(f) + 1] : d);
 const flagsComValor = ['--dominio', '--porta'];
 const pasta = args.find((a, i) => !a.startsWith('--') && !flagsComValor.includes(args[i - 1]));
 const dom = val('--dominio');
-if (!pasta || !dom || !existsSync(pasta) || !existsSync(dom)) {
-  console.error('uso: painel-visor.mjs <pasta-de-trabalho> --dominio <pasta-do-dominio> [--porta 4173] [--sem-abrir] [--reproduzir]');
+if (!dom || !existsSync(dom) || (pasta && !existsSync(pasta))) {
+  console.error('uso: painel-visor.mjs [<pasta-de-trabalho>] --dominio <pasta-do-dominio> [--porta 4173] [--sem-abrir] [--reproduzir]');
   process.exit(1);
 }
 const PORTA = Number(val('--porta', '4173'));
 const REPRODUZIR = args.includes('--reproduzir');
-const INATIVO_MS = 5 * 60e3;
 
-// Fichas do domínio: id -> nome, bloco, aderência.
-const fichas = {};
-for (const bloco of readdirSync(dom)) {
-  const p = join(dom, bloco);
-  if (!statSync(p).isDirectory() || bloco === 'revisores') continue;
-  for (const f of readdirSync(p).filter((x) => x.endsWith('.md'))) {
-    const t = readFileSync(join(p, f), 'utf8');
-    const campo = (k) => (t.match(new RegExp('^' + k + ':\\s*(.+)$', 'm')) || [])[1]?.trim();
-    const id = f.replace(/\.md$/, '');
-    fichas[id] = { id, nome: campo('nome') || id, bloco, ader: campo('aderencia_lm') || 'media' };
-  }
-}
+let cacheF = null, cacheT = 0;
+const fichas = () => (Date.now() - cacheT < 5000 && cacheF ? cacheF : ((cacheT = Date.now()), (cacheF = lerFichas(dom))));
+const solta = () => { cacheF = null; cacheStats.clear(); };
 
 const primeiraExistente = (...nomes) => nomes.map((n) => join(pasta, n)).find((p) => existsSync(p));
 const listar = (dir) =>
@@ -51,7 +44,7 @@ function resposta(r) {
   const votos = {};
   if (ln) for (const [, k, v] of ln.split('|').slice(1).join('|').matchAll(/([A-Za-z0-9]+)\s*:\s*(\d+(?:[.,]\d+)?)/g)) votos[k] = parseFloat(v.replace(',', '.'));
   const prim = linhas.find((l) => l.trim() && !reNum.test(l)) || '';
-  const f = fichas[r.id] || { nome: r.id, bloco: '?', ader: 'media' };
+  const f = fichas()[r.id] || { nome: r.id, bloco: '?', ader: 'media' };
   return { id: r.id, nome: f.nome, bloco: f.bloco, ader: f.ader, votos, trecho: prim.replace(/^\s*\d+[.)]\s*/, '').slice(0, 260), texto: r.texto.trim() };
 }
 
@@ -74,54 +67,104 @@ function stats(n, resps) {
 }
 
 const t0 = Date.now();
+let decidiu = false;
 function estado() {
-  const dirs = [1, 2, 3].map((n) => primeiraExistente(`rodada${n}`, `r${n}`));
-  const rodadas = dirs.map((d, i) => ({ n: i + 1, itens: listar(d) }));
-  const revs = listar(primeiraExistente('revisores', 'rev'));
-  const medPath = primeiraExistente('mediador.md', 'mediador-saida.md');
+  const out = { titulo: pasta ? basename(resolve(pasta)) : 'configuração', total: Object.keys(fichas()).length, reproduzindo: REPRODUZIR, semPasta: !pasta, rodadas: [] };
+  const rodadas = [1, 2, 3].map((n) => ({ n, itens: pasta ? listar(primeiraExistente(`rodada${n}`, `r${n}`)) : [] }));
+  const revs = pasta ? listar(primeiraExistente('revisores', 'rev')) : [];
+  const medPath = pasta && primeiraExistente('mediador.md', 'mediador-saida.md');
   const med = medPath ? readFileSync(medPath, 'utf8').trim() : null;
-  // Reprodução: libera um item por vez, na ordem rodada 1, 2, 3, revisores, mediador.
-  let liberar = Infinity;
-  if (REPRODUZIR) liberar = Math.floor((Date.now() - t0) / 700);
+  // Reprodução: um item a cada 0,7 s, na ordem rodada 1, 2, 3, revisores, mediador.
+  let liberar = REPRODUZIR ? Math.floor((Date.now() - t0) / 700) : Infinity;
   const pega = (arr) => { const o = arr.slice(0, Math.max(0, liberar)); liberar -= arr.length; return o; };
-  const out = { titulo: basename(resolve(pasta)), total: Object.keys(fichas).length, reproduzindo: REPRODUZIR, rodadas: [] };
   for (const r of rodadas) {
     const resps = pega(r.itens).map(resposta);
     if (!resps.length && r.n > 1) continue;
     out.rodadas.push({ n: r.n, esperado: r.n < 3 ? out.total : null, respostas: resps, stats: stats(r.n, resps) });
   }
+  if (!pasta) out.rodadas = [];
   out.pendentes = {};
-  for (const r of out.rodadas) if (r.esperado) out.pendentes[r.n] = Object.values(fichas).filter((f) => !r.respostas.some((x) => x.id === f.id));
+  for (const r of out.rodadas) if (r.esperado) out.pendentes[r.n] = Object.values(fichas()).filter((f) => !r.respostas.some((x) => x.id === f.id));
   out.revisores = pega(revs).map((r) => ({ id: r.id, nome: r.id.replace(/-/g, ' '), texto: r.texto.trim() }));
   out.mediador = med && liberar > 0 ? med : null;
-  const variantes = new Set(out.rodadas.flatMap((r) => r.respostas.flatMap((x) => Object.keys(x.votos))));
-  out.variantes = [...variantes];
+  out.variantes = [...new Set(out.rodadas.flatMap((r) => r.respostas.flatMap((x) => Object.keys(x.votos))))];
   out.fim = !!out.mediador;
+  if (out.fim) decidiu = true;
   return out;
 }
 
+function estadoConfig() {
+  const fs = fichas(), cfg = lerConfig();
+  return {
+    dominio: basename(dom), blocos: blocos(dom), fichas: Object.values(fs).map(({ id, nome, bloco, ader, origem }) => ({ id, nome, bloco, ader, origem })),
+    revisores: lerRevisores(dom).map((r) => r.id), config: sanear(cfg), configSalva: Object.keys(cfg).length > 0,
+    paineisBase: paineisBase(fs), efetivo: efetivo(dom),
+  };
+}
+
+const lerCorpo = (req) => new Promise((ok, erro) => {
+  let n = 0; const b = [];
+  req.on('data', (c) => { n += c.length; if (n > 300e3) { erro(new Error('corpo grande demais')); req.destroy(); } else b.push(c); });
+  req.on('end', () => { try { ok(JSON.parse(Buffer.concat(b).toString() || '{}')); } catch { erro(new Error('JSON inválido')); } });
+});
+
 let ultima = Date.now();
 const hostsOk = new Set([`127.0.0.1:${PORTA}`, `localhost:${PORTA}`]);
-const srv = http.createServer((req, res) => {
-  // Host fixo: bloqueia página de fora que tente ler o painel pelo navegador (DNS rebinding).
+const estaticos = { '/': 'index.html', '/config': 'config.html', '/base.js': 'base.js', '/base.css': 'base.css' };
+const tipos = { html: 'text/html', js: 'text/javascript', css: 'text/css' };
+
+const srv = http.createServer(async (req, res) => {
+  // Host fixo: bloqueia página de fora que tente ler ou alterar o painel pelo navegador (DNS rebinding).
   if (!hostsOk.has(req.headers.host)) { res.writeHead(403).end('host não permitido'); return; }
   ultima = Date.now();
   const u = new URL(req.url, 'http://x');
   const cab = { 'Cache-Control': 'no-store', 'Content-Security-Policy': "default-src 'self' 'unsafe-inline'" };
-  if (u.pathname === '/api/estado') { res.writeHead(200, { ...cab, 'Content-Type': 'application/json; charset=utf-8' }).end(JSON.stringify(estado())); return; }
-  if (u.pathname === '/base.js') { res.writeHead(200, { ...cab, 'Content-Type': 'text/javascript; charset=utf-8' }).end(readFileSync(join(AQUI, '..', 'visor', 'base.js'))); return; }
-  if (u.pathname === '/') { res.writeHead(200, { ...cab, 'Content-Type': 'text/html; charset=utf-8' }).end(readFileSync(join(AQUI, '..', 'visor', 'index.html'))); return; }
-  res.writeHead(404).end('não encontrado');
+  const json = (cod, o) => res.writeHead(cod, { ...cab, 'Content-Type': 'application/json; charset=utf-8' }).end(JSON.stringify(o));
+  try {
+    if (req.method === 'GET' && estaticos[u.pathname]) {
+      const arq = estaticos[u.pathname];
+      res.writeHead(200, { ...cab, 'Content-Type': tipos[arq.split('.').pop()] + '; charset=utf-8' }).end(readFileSync(join(RAIZ, 'visor', arq))); return;
+    }
+    if (req.method === 'GET' && u.pathname === '/api/estado') return json(200, estado());
+    if (req.method === 'GET' && u.pathname === '/api/config') return json(200, estadoConfig());
+    const mf = u.pathname.match(/^\/api\/ficha\/([a-z0-9-]{2,61})$/);
+    if (req.method === 'GET' && mf) {
+      const f = fichas()[mf[1]];
+      return f ? json(200, { id: f.id, origem: f.origem, texto: readFileSync(f.caminho, 'utf8') }) : json(404, { erro: 'ficha não encontrada' });
+    }
+    if (req.method === 'GET' && u.pathname === '/api/modelo-ficha') return json(200, { texto: readFileSync(join(RAIZ, '_modelo-ficha.md'), 'utf8') });
+    if (req.method === 'GET') { res.writeHead(404).end('não encontrado'); return; }
+    // Alterações: cabeçalho próprio (um site de fora não consegue enviá-lo sem pedir permissão ao navegador) e origem igual à do visor.
+    const origem = req.headers.origin;
+    if (req.headers['x-painel'] !== '1' || (origem && !hostsOk.has(new URL(origem).host))) return json(403, { erro: 'pedido recusado' });
+    if (req.method === 'POST' && u.pathname === '/api/encerrar') { json(200, { ok: true }); setTimeout(sair, 200); return; }
+    if (req.method === 'PUT' && u.pathname === '/api/config') { salvarConfig(await lerCorpo(req)); solta(); return json(200, estadoConfig()); }
+    if (mf && req.method === 'PUT') { salvarFicha(dom, mf[1], (await lerCorpo(req)).texto); solta(); return json(200, estadoConfig()); }
+    if (mf && req.method === 'DELETE') { removerFicha(dom, mf[1]); solta(); return json(200, estadoConfig()); }
+    json(404, { erro: 'rota desconhecida' });
+  } catch (e) { json(400, { erro: e.message }); }
 });
 srv.listen(PORTA, '127.0.0.1', () => {
-  const url = `http://127.0.0.1:${PORTA}/`;
-  console.log(`visor: ${url} (pasta: ${pasta}${REPRODUZIR ? ', reproduzindo' : ''})`);
+  const url = `http://127.0.0.1:${PORTA}/${pasta ? '' : 'config'}`;
+  console.log(`visor: ${url}${pasta ? ` (pasta: ${pasta}${REPRODUZIR ? ', reproduzindo' : ''})` : ' (só configuração)'}`);
   if (!args.includes('--sem-abrir')) {
     const [cmd, ...a] = process.platform === 'win32' ? ['cmd', '/c', 'start', '', url] : [process.platform === 'darwin' ? 'open' : 'xdg-open', url];
     spawn(cmd, a, { detached: true, stdio: 'ignore' }).unref();
   }
 });
-srv.on('error', (e) => { console.error('visor não iniciou:', e.code === 'EADDRINUSE' ? `porta ${PORTA} ocupada (use --porta)` : e.message); process.exit(1); });
-const sair = () => { try { unlinkSync(tmp); } catch {} process.exit(0); };
+// Porta ocupada por outro visor (ex.: o de configuração): pede para ele sair e assume o lugar, uma única vez.
+let tentou = false;
+srv.on('error', async (e) => {
+  if (e.code === 'EADDRINUSE' && !tentou) {
+    tentou = true;
+    try { await fetch(`http://127.0.0.1:${PORTA}/api/encerrar`, { method: 'POST', headers: { 'X-Painel': '1' } }); } catch {}
+    setTimeout(() => srv.listen(PORTA, '127.0.0.1'), 1200); return;
+  }
+  console.error('visor não iniciou:', e.code === 'EADDRINUSE' ? `porta ${PORTA} ocupada por outro programa (use --porta)` : e.message); process.exit(1);
+});
+function sair() { try { unlinkSync(tmp); } catch {} process.exit(0); }
 process.on('SIGINT', sair); process.on('SIGTERM', sair);
-setInterval(() => { if (Date.now() - ultima > INATIVO_MS) { console.log('visor: sem acessos há 5 min, desligando'); sair(); } }, 30e3).unref();
+setInterval(() => {
+  const limite = decidiu ? 10 * 60e3 : 6 * 3600e3;
+  if (Date.now() - ultima > limite) { console.log('visor: sem acessos, desligando'); sair(); }
+}, 30e3).unref();

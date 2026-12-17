@@ -4,6 +4,7 @@
 // shortcut: lê bloco e aderência do frontmatter com regex, não YAML completo; trocar por parser se a ficha ganhar listas.
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fichas } from './lib-painel.mjs';
 
 const args = process.argv.slice(2);
 const valores = ['--dominio', '--anonimizar'].filter((f) => args.includes(f)).map((f) => args[args.indexOf(f) + 1]);
@@ -11,16 +12,7 @@ const arquivo = args.find((a) => !a.startsWith('--') && !valores.includes(a));
 const dom = args[args.indexOf('--dominio') + 1];
 if (!arquivo || !dom) { console.error('uso: consolidar.mjs <linhas.txt> --dominio <pasta>'); process.exit(1); }
 
-const meta = {};
-for (const bloco of readdirSync(dom)) {
-  const p = join(dom, bloco);
-  if (!statSync(p).isDirectory() || bloco === 'revisores') continue;
-  for (const f of readdirSync(p).filter((x) => x.endsWith('.md'))) {
-    const t = readFileSync(join(p, f), 'utf8');
-    const ader = (t.match(/^aderencia_lm:\s*(\w+)/m) || [])[1] || 'media';
-    meta[f.replace(/\.md$/, '')] = { bloco, ader };
-  }
-}
+const meta = fichas(dom); // inclui as fichas alteradas e novas do usuário
 const PESO = { alta: 3, media: 2, baixa: 1, nenhuma: 1 };
 
 const reLinha = /^\s*([\w-]+)\s*\|\s*(.+)$/;

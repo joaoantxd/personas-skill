@@ -1,6 +1,6 @@
 // Utilitários comuns das telas do visor.
 window.Visor = {
-  cores: ['#5aa9ff', '#ff8a5c', '#3ddc97', '#ffd166', '#c792ea'],
+  cores: ['#23477f', '#b04a30', '#3a6a4b', '#8a6a1f', '#6a3f7a'], // azul-tinta, lápis vermelho, verde, ocre, roxo
   blocos: { empresarios: 'Empresários', 'autonomos-e-mei': 'Autônomos e MEI', jovens: 'Jovens', 'publico-geral': 'Público geral', profissionais: 'Profissionais' },
   nomeBloco(b) { return this.blocos[b] || b; },
   esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); },
@@ -11,8 +11,23 @@ window.Visor = {
     const e = Object.entries(votos).sort((a, b) => b[1] - a[1]);
     return e.length && (e.length === 1 || e[0][1] !== e[1][1]) ? e[0][0] : null;
   },
-  // texto do mediador/revisor: **negrito** e quebras de linha, sempre escapado antes
-  md(t) { return this.esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>'); },
+  // texto do mediador/revisor: sempre escapado antes; títulos "#", **negrito**, listas e quebras de linha
+  md(t) {
+    return this.esc(t).replace(/^#{1,4}\s*(.+)$/gm, '<b class="tit">$1</b>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+      .replace(/^\s*[-*]\s+/gm, '• ').replace(/\n/g, '<br>');
+  },
+  cabecalho(pagina, sub) {
+    const el = document.getElementById('topo');
+    el.className = 'topo';
+    el.innerHTML = `<h1>Painel de personas</h1><span class="sub" id="sub">${this.esc(sub || '')}</span><nav><a href="/" class="${pagina === 'acompanhar' ? 'on' : ''}">Acompanhar</a><a href="/config" class="${pagina === 'config' ? 'on' : ''}">Configurar</a></nav>`;
+  },
+  // alterações no servidor: cabeçalho próprio exigido pelo visor
+  async enviar(metodo, url, corpo) {
+    const r = await fetch(url, { method: metodo, headers: { 'X-Painel': '1', 'Content-Type': 'application/json' }, body: corpo ? JSON.stringify(corpo) : undefined });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.erro || 'erro ' + r.status);
+    return j;
+  },
   iniciar(render, ms = 1500) {
     const volta = async () => {
       try { render(await (await fetch('/api/estado')).json()); } catch { document.title = 'Visor parado'; }
