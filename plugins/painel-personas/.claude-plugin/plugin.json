@@ -4,5 +4,5 @@
   "description": "Painel de personas fictícias que reagem sozinhas, debatem em 3 rodadas e chegam a um consenso com mediador e vetos de revisores. Domínio padrão: marketing e design (36 personas e 2 revisores); a IA escolhe quem entra ou você escolhe, com tela local de acompanhamento e configuração.",
   "author": { "name": "João Antonio" },
   "license": "MIT",
-  "keywords": ["personas", "focus-group", "synthetic-users", "marketing", "design", "ux-research", "ab-testing", "multi-agent", "consenso"]
+  "keywords": ["claude-code", "claude-code-skills", "agent-skills", "personas", "synthetic-users", "synthetic-focus-group", "focus-group", "market-research", "user-research", "ux-research", "ab-testing", "conversion-optimization", "copywriting", "marketing", "ai-marketing", "design", "multi-agent", "pt-br"]
 }

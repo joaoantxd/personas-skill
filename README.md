@@ -4,7 +4,7 @@
 
 **A panel of fictional personas that reacts to your ideas, debates among themselves and hands you a decision.**
 
-The `painel-personas` skill (a Claude Code plugin) is a **synthetic focus group** and multi-agent **persona panel** for marketing, design and UX: it helps you choose between campaigns, logos, layouts, captions, offers and copy **before** you publish, like an AI-powered A/B test with 36 simulated users.
+The `painel-personas` skill (a Claude Code plugin) is a **synthetic focus group** and multi-agent **persona panel** for marketing, design and UX: it helps you choose between campaigns, logos, layouts, captions, offers and copy **before** you publish, like an AI-powered A/B test with 36 simulated users. Use it for **market research**, **copywriting** and ad-copy testing, **conversion optimization** ideas, **UX research** and **user research** without recruiting a panel, as an AI marketing tool that runs inside Claude Code.
 
 ![Plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757?style=flat-square)
 ![Domain](https://img.shields.io/badge/domain-marketing%20%26%20design-2457D6?style=flat-square)
